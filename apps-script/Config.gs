@@ -148,8 +148,8 @@ function configurarSecretosIniciales() {
   props.setProperties({
     SPREADSHEET_ID: CONFIG.DEFAULT_SPREADSHEET_ID,
     PHOTOS_FOLDER_ID: CONFIG.DEFAULT_PHOTOS_FOLDER_ID,
-    // Pega aquí el Client ID de OAuth 2.0 creado en Google Cloud Console (termina en .apps.googleusercontent.com)
-    GOOGLE_CLIENT_ID: 'REEMPLAZAR_CON_TU_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
+    // Client ID de OAuth 2.0 oficial (Quorum Web GitHub)
+    GOOGLE_CLIENT_ID: '212690342914-fjskbl3p1543unmr11auomne0r2ti8r8.apps.googleusercontent.com',
     // Clave secreta aleatoria para proteger el webhook de WhatsApp / Kommo CRM
     WEBHOOK_SECRET: 'quorum_wh_' + Utilities.getUuid().replace(/-/g, '').slice(0, 24),
   });

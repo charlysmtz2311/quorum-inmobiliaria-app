@@ -15,10 +15,10 @@ export const APP_CONFIG = {
     localStorage.getItem('quorum_api_url') ||
     'https://script.google.com/macros/s/AKfycbykPiuwaBaVHPPfnuWc6McTyf1YsdlKOdiZz0a4-FeZH92PuLaadBJad1Zap1_OjpuUFg/exec',
 
-  // Pega aquí tu Client ID de OAuth 2.0 (Google Cloud Console) o configúralo desde la pantalla de acceso
+  // Client ID oficial de OAuth 2.0 (Quorum Web GitHub)
   GOOGLE_CLIENT_ID:
     localStorage.getItem('quorum_google_client_id') ||
-    '',
+    '212690342914-fjskbl3p1543unmr11auomne0r2ti8r8.apps.googleusercontent.com',
 
   // Coordenadas centrales de Morelia, Michoacán para Leaflet.js
   MAP_CENTER: [19.7008, -101.1844],
