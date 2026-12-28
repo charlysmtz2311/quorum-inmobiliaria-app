@@ -93,6 +93,9 @@ function updateSidebarBadges() {
 async function syncDataAndRerender(notify = false) {
   try {
     if (!appState.demoMode) {
+      if (notify && appState.user?.isAdmin) {
+        try { await apiPost('clear_cache', {}); } catch (_) {}
+      }
       const fresh = await apiPost('bootstrap', appState.dashboardFilters || {});
       hydrateBootstrap(fresh);
     }
