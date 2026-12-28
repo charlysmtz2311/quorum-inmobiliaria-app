@@ -926,8 +926,8 @@ function initPickerMap(container, prop) {
   const startLng = prop.Longitud ? Number(prop.Longitud) : APP_CONFIG.MAP_CENTER[1];
 
   pickerMapInstance = window.L.map(mapEl).setView([startLat, startLng], prop.Latitud ? 15 : 12);
-  window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19,
   }).addTo(pickerMapInstance);
 

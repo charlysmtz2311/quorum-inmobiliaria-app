@@ -113,9 +113,9 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
     zoomControl: true,
   });
 
-  // Capa Mapa (CartoDB Voyager: estética limpia tipo Apple Maps)
-  streetLayer = window.L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  // Capa Mapa (OpenStreetMap estándar — sin API Key requerida)
+  streetLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19,
   });
 
