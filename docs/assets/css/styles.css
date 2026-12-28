@@ -1,0 +1,420 @@
+/* ============================================================================
+   QUORUM INMOBILIARIA — SISTEMA DE DISEÑO APPLE × QUORUM (styles.css)
+   Canvas claro Apple (#F5F5F7), Azul Marino Profundo (#0F223D),
+   Dorado Champagne (#C5A059) y Azul Apple (#0071E3).
+   ============================================================================ */
+
+:root {
+  --apple-bg: #F5F5F7;
+  --apple-surface: #FFFFFF;
+  --apple-surface-glass: rgba(255, 255, 255, 0.78);
+  --apple-ink: #1D1D1F;
+  --apple-muted: #6E6E73;
+  --apple-border: rgba(15, 34, 61, 0.08);
+  --apple-blue: #0071E3;
+  --apple-blue-hover: #0077ED;
+
+  --quorum-navy: #0F223D;
+  --quorum-navy-soft: #1B365D;
+  --quorum-gold: #C5A059;
+  --quorum-gold-soft: #FBF7EE;
+
+  --shadow-card: 0 2px 10px rgba(15, 34, 61, 0.04), 0 1px 2px rgba(15, 34, 61, 0.03);
+  --shadow-card-hover: 0 12px 30px rgba(15, 34, 61, 0.09), 0 2px 6px rgba(15, 34, 61, 0.04);
+  --shadow-modal: 0 28px 64px rgba(15, 34, 61, 0.22), 0 4px 16px rgba(15, 34, 61, 0.08);
+  --radius-card: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--apple-bg);
+  color: var(--apple-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* ── Glassmorphism Apple ── */
+.apple-glass {
+  background: var(--apple-surface-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-card {
+  background: var(--apple-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--apple-border);
+  box-shadow: var(--shadow-card);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.apple-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(15, 34, 61, 0.14);
+}
+
+/* ── Navegación lateral estilo macOS ── */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #424245;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: rgba(15, 34, 61, 0.05);
+  color: var(--quorum-navy);
+}
+
+.nav-item.active {
+  background: var(--quorum-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 34, 61, 0.18);
+}
+
+.nav-item.active i,
+.nav-item.active svg {
+  color: var(--quorum-gold);
+}
+
+/* ── Controles segmentados estilo iOS ── */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(15, 34, 61, 0.06);
+  gap: 2px;
+}
+
+.segmented-btn {
+  padding: 6px 14px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--apple-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 180ms ease;
+  white-space: nowrap;
+}
+
+.segmented-btn.active {
+  background: #FFFFFF;
+  color: var(--quorum-navy);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(15, 34, 61, 0.12);
+}
+
+/* ── Botones estilo Apple × Quorum ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--quorum-navy);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--quorum-navy-soft);
+  box-shadow: 0 6px 16px rgba(15, 34, 61, 0.22);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-apple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: var(--apple-blue);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.btn-apple:hover {
+  background: var(--apple-blue-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: var(--quorum-navy);
+  border: 1px solid rgba(15, 34, 61, 0.14);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-secondary:hover {
+  background: #F9FAFB;
+  border-color: rgba(15, 34, 61, 0.28);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: #1FA855;
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 120ms ease;
+}
+
+.btn-whatsapp:hover {
+  background: #198F47;
+}
+
+/* ── Inputs y validación moderna (:user-invalid) ── */
+.apple-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 34, 61, 0.14);
+  background: #FFFFFF;
+  color: var(--apple-ink);
+  font-size: 0.9rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  outline: none;
+}
+
+.apple-input:focus {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+}
+
+.apple-input:user-invalid {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.apple-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #424245;
+  margin-bottom: 6px;
+}
+
+/* ── Native <dialog> modals (Modern Web Guidance: overscroll-behavior) ── */
+dialog.apple-dialog {
+  padding: 0;
+  border: 1px solid rgba(15, 34, 61, 0.08);
+  border-radius: 24px;
+  background: #FFFFFF;
+  color: var(--apple-ink);
+  box-shadow: var(--shadow-modal);
+  max-width: min(94vw, 880px);
+  width: 100%;
+  max-height: 90vh;
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.apple-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.apple-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.apple-dialog::backdrop {
+  background: rgba(15, 34, 61, 0.44);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Toasts tipo iOS ── */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.apple-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 390px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(15, 34, 61, 0.94);
+  color: #FFFFFF;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 32px rgba(15, 34, 61, 0.25);
+  font-size: 0.86rem;
+  font-weight: 500;
+  animation: toastSlide 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apple-toast.toast-error {
+  background: rgba(185, 28, 28, 0.95);
+}
+
+.apple-toast.toast-success {
+  background: rgba(15, 34, 61, 0.95);
+  border-left: 4px solid var(--quorum-gold);
+}
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Leaflet custom popups estilo Apple ── */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 18px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(15, 34, 61, 0.22) !important;
+  border: 1px solid rgba(15, 34, 61, 0.08);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 268px !important;
+}
+
+.quorum-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(15, 34, 61, 0.32);
+}
+
+.quorum-pin > span {
+  transform: rotate(45deg);
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* ── Skeletons de carga ── */
+.skeleton {
+  background: linear-gradient(90deg, #ECEEF2 25%, #F5F6F9 50%, #ECEEF2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Utilidades de accesibilidad y scroll ── */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scrollbar sutil tipo macOS */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 34, 61, 0.16);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 34, 61, 0.28);
+}
+
+/* Espacio inferior para tab bar en móvil */
+@media (max-width: 1023px) {
+  main#main-content {
+    padding-bottom: 92px;
+  }
+}

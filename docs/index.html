@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quorum Inmobiliaria — Plataforma Interna</title>
+  <meta name="description" content="Sistema interno de gestión inmobiliaria, mapa interactivo, galería de fotos, CRM y comisiones de Quorum Inmobiliaria Morelia.">
+  <meta name="theme-color" content="#0F223D">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Tipografía Inter (combinada con SF Pro en dispositivos Apple) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            quorum: {
+              navy: '#0F223D',
+              navySoft: '#1B365D',
+              gold: '#C5A059',
+              goldLight: '#FBF7EE',
+            },
+            apple: {
+              bg: '#F5F5F7',
+              ink: '#1D1D1F',
+              muted: '#6E6E73',
+              blue: '#0071E3',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Leaflet.js (Mapa y Satélite Morelia) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Chart.js (Dashboard) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Google Identity Services (Iniciar sesión con Google) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <!-- Estilos Apple x Quorum -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-apple-bg text-apple-ink min-h-screen antialiased">
+
+  <!-- Contenedor de Toasts estilo iOS -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ====================================================================== -->
+  <!-- PANTALLA DE ACCESO (Google Sign-In con Lista Blanca Estricta)          -->
+  <!-- ====================================================================== -->
+  <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md apple-card p-7 sm:p-9">
+      <!-- Marca Quorum Inmobiliaria -->
+      <div class="flex flex-col items-center text-center mb-7">
+        <img src="assets/img/icon-192.png" alt="Logo Quorum Inmobiliaria" class="w-20 h-20 rounded-[22px] shadow-lg mb-4 object-cover">
+        <h1 class="text-2xl font-bold tracking-tight text-quorum-navy">Quorum Inmobiliaria</h1>
+        <p class="text-sm text-apple-muted mt-1">Plataforma Interna · Morelia, Michoacán</p>
+
+        <!-- Estado en vivo del Backend Apps Script -->
+        <div id="api-status-badge" class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          Verificando conexión con servidor...
+        </div>
+      </div>
+
+      <!-- Mensaje de error / acceso denegado -->
+      <div id="auth-error-box" class="hidden mb-5 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-2.5">
+        <i data-lucide="shield-alert" class="w-5 h-5 shrink-0 mt-0.5 text-red-600"></i>
+        <div id="auth-error-text"></div>
+      </div>
+
+      <!-- Botón oficial de Google Sign-In -->
+      <div id="google-signin-wrapper" class="flex flex-col items-center">
+        <div id="google-signin-btn" class="min-h-[44px] flex items-center justify-center w-full"></div>
+        <p id="google-client-missing-note" class="hidden text-xs text-center text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-2 w-full">
+          Falta vincular tu <strong>Google OAuth Client ID</strong> para activar el botón de Google. Puedes pegarlo aquí abajo o en <code>docs/js/config.js</code>.
+        </p>
+      </div>
+
+      <p class="text-xs text-center text-apple-muted mt-4 leading-relaxed">
+        Acceso exclusivo para asesores autorizados.<br>
+        Solo los correos registrados y activos en <strong>Asesores</strong> pueden ingresar.
+      </p>
+
+      <!-- Configuración rápida de Google Client ID -->
+      <details id="client-id-config-panel" class="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs">
+        <summary class="cursor-pointer font-semibold text-quorum-navy flex items-center justify-between select-none">
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-quorum-gold"></i>
+            Configurar Google Client ID
+          </span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-apple-muted"></i>
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <label for="input-google-client-id" class="block text-apple-muted">
+            Client ID de OAuth 2.0 (Google Cloud Console):
+          </label>
+          <input id="input-google-client-id" type="text" class="apple-input text-xs py-2" placeholder="1234567890-xxxx.apps.googleusercontent.com">
+          <button id="btn-save-client-id" type="button" class="btn-primary w-full py-2 text-xs">
+            Guardar y activar botón de Google
+          </button>
+        </div>
+      </details>
+
+      <!-- Modo Vista Previa Demo (para explorar la UI antes de configurar OAuth) -->
+      <div class="mt-5 pt-5 border-t border-slate-200/80">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-apple-muted text-center mb-2.5">
+          ¿Deseas previsualizar la interfaz ahora?
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-demo-admin" type="button" class="btn-secondary text-xs py-2.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-quorum-gold"></i>
+            Demo Admin
+          </button>
+          <button id="btn-demo-asesor" type="button" class="btn-secondary text-xs py-2.5">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-apple-blue"></i>
+            Demo Asesor
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SHELL PRINCIPAL DE LA APLICACIÓN (Apple macOS / iOS Layout)            -->
+  <!-- ====================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex">
+
+    <!-- SIDEBAR FIJO EN DESKTOP (Glassmorphism Apple) -->
+    <aside id="desktop-sidebar" class="hidden lg:flex flex-col w-[264px] shrink-0 h-screen sticky top-0 apple-glass border-r border-slate-200/80 p-4 justify-between">
+      <div>
+        <!-- Cabecera de Marca -->
+        <div class="flex items-center gap-3 px-2 py-2 mb-5">
+          <img src="assets/img/icon-192.png" alt="Quorum" class="w-10 h-10 rounded-xl shrink-0 shadow-sm object-cover">
+          <div class="min-w-0">
+            <p class="font-bold text-sm text-quorum-navy truncate leading-tight">Quorum</p>
+            <p class="text-[11px] text-apple-muted truncate">Inmobiliaria Morelia</p>
+          </div>
+        </div>
+
+        <!-- Menú de Navegación -->
+        <nav aria-label="Navegación principal" class="space-y-5">
+          <div>
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-apple-muted">General</p>
+            <div class="space-y-1">
+              <button type="button" class="nav-item" data-route="home">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span>Menú Principal</span>
+              </button>
+              <button type="button" class="nav-item" data-route="dashboard">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                <span>Dashboard</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Inventario</p>
+            <div class="space-y-1">
+              <button type="button" class="nav-item" data-route="properties">
+                <i data-lucide="building-2" class="w-4 h-4"></i>
+                <span>Propiedades</span>
+                <span id="badge-active-props" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-quorum-navy font-semibold">0</span>
+              </button>
+              <button type="button" class="nav-item" data-route="map">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                <span>Ubicación (Mapa)</span>
+              </button>
+              <button type="button" class="nav-item" data-route="photos">
+                <i data-lucide="images" class="w-4 h-4"></i>
+                <span>Fotos</span>
+              </button>
+              <button type="button" class="nav-item" data-route="history">
+                <i data-lucide="archive" class="w-4 h-4"></i>
+                <span>Histórico</span>
+                <span id="badge-history-props" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600 font-semibold">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Comercial</p>
+            <div class="space-y-1">
+              <button type="button" class="nav-item" data-route="clients">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>Clientes (CRM)</span>
+              </button>
+              <button type="button" class="nav-item" data-route="portals">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>Portales</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="nav-admin-section" class="hidden">
+            <p class="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Administración</p>
+            <div class="space-y-1">
+              <button type="button" class="nav-item" data-route="advisors">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Asesores y Accesos</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Perfil del usuario activo -->
+      <div class="pt-4 border-t border-slate-200/80">
+        <div id="demo-banner-sidebar" class="hidden mb-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
+          Modo Vista Previa Demo
+        </div>
+        <div class="flex items-center gap-3 px-2 py-1.5">
+          <div id="user-avatar" class="w-9 h-9 rounded-full bg-quorum-navy text-white text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden">
+            Q
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="user-name" class="text-xs font-semibold text-quorum-navy truncate">Usuario</p>
+            <p id="user-role-badge" class="text-[11px] text-apple-muted truncate">ASESOR</p>
+          </div>
+          <button id="btn-logout" type="button" title="Cerrar sesión" aria-label="Cerrar sesión" class="p-2 rounded-xl text-apple-muted hover:text-red-600 hover:bg-red-50 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar Glassmorphism -->
+      <header class="sticky top-0 z-20 apple-glass border-b border-slate-200/70 px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center gap-3 justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="assets/img/icon-192.png" alt="Quorum" class="lg:hidden w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm">
+            <div class="min-w-0">
+              <h1 id="topbar-title" class="text-lg sm:text-xl font-bold tracking-tight text-quorum-navy truncate">Menú Principal</h1>
+              <p id="topbar-subtitle" class="text-xs text-apple-muted hidden sm:block truncate">Quorum Inmobiliaria · Morelia</p>
+            </div>
+          </div>
+
+          <!-- Buscador global + Acciones -->
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <div class="relative hidden md:block w-56 lg:w-64">
+              <i data-lucide="search" class="w-4 h-4 text-apple-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="global-search-input" type="search" class="apple-input pl-10 py-2 text-sm bg-white/90" placeholder="Buscar propiedad o colonia...">
+            </div>
+
+            <button id="btn-wa-lead-top" type="button" class="btn-whatsapp px-3 py-2 text-xs sm:text-sm" title="Capturar Lead rápido de WhatsApp">
+              <i data-lucide="message-circle-plus" class="w-4 h-4"></i>
+              <span class="hidden xl:inline">Lead WA</span>
+            </button>
+
+            <button id="btn-refresh-data" type="button" class="btn-secondary px-3 py-2 text-xs sm:text-sm" title="Actualizar datos desde Google Sheets">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Sincronizar</span>
+            </button>
+
+            <button id="btn-new-property-top" type="button" class="btn-primary px-3.5 py-2 text-xs sm:text-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Nueva Propiedad</span>
+            </button>
+
+            <button id="btn-logout-mobile" type="button" aria-label="Cerrar sesión" class="lg:hidden btn-secondary p-2">
+              <i data-lucide="log-out" class="w-4 h-4 text-apple-muted"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Vista Dinámica -->
+      <main id="main-content" class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <div id="view-root" class="max-w-7xl mx-auto"></div>
+      </main>
+    </div>
+
+    <!-- BARRA INFERIOR MÓVIL ESTILO iOS -->
+    <nav aria-label="Navegación móvil" class="lg:hidden fixed bottom-0 inset-x-0 z-30 apple-glass border-t border-slate-200/80 px-2 py-2 flex items-center justify-around">
+      <button type="button" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[11px] font-medium text-apple-muted" data-route="home">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[11px] font-medium text-apple-muted" data-route="properties">
+        <i data-lucide="building-2" class="w-5 h-5"></i>
+        <span>Propiedades</span>
+      </button>
+      <button type="button" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[11px] font-medium text-apple-muted" data-route="map">
+        <i data-lucide="map-pin" class="w-5 h-5"></i>
+        <span>Mapa</span>
+      </button>
+      <button type="button" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[11px] font-medium text-apple-muted" data-route="clients">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>Clientes</span>
+      </button>
+      <button type="button" class="mobile-nav-item flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[11px] font-medium text-apple-muted" data-route="dashboard">
+        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+        <span>Dashboard</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODALES NATIVOS <dialog> (Modern Web Guidance)                         -->
+  <!-- ====================================================================== -->
+
+  <!-- 1. Modal Detalle de Propiedad -->
+  <dialog id="dialog-property-detail" class="apple-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div id="property-detail-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 2. Modal Formulario Multi-Paso Propiedad (3 pasos) -->
+  <dialog id="dialog-property-form" class="apple-dialog" closedby="closerequest" aria-labelledby="prop-form-title">
+    <div id="property-form-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 3. Modal Lightbox de Fotos -->
+  <dialog id="dialog-photo-lightbox" class="apple-dialog max-w-4xl" closedby="any" aria-labelledby="lightbox-title">
+    <div id="photo-lightbox-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 4. Modal Subir / Editar Foto -->
+  <dialog id="dialog-photo-form" class="apple-dialog max-w-lg" closedby="closerequest" aria-labelledby="photo-form-title">
+    <div id="photo-form-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 5. Modal Captura Rápida Lead WhatsApp / Info Webhook -->
+  <dialog id="dialog-whatsapp-lead" class="apple-dialog max-w-xl" closedby="any" aria-labelledby="wa-lead-title">
+    <div id="whatsapp-lead-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 6. Modal Crear / Editar Cliente CRM -->
+  <dialog id="dialog-client-form" class="apple-dialog max-w-2xl" closedby="closerequest" aria-labelledby="client-form-title">
+    <div id="client-form-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 7. Modal Bitácora de Seguimientos y Citas -->
+  <dialog id="dialog-followups" class="apple-dialog max-w-xl" closedby="any" aria-labelledby="followups-title">
+    <div id="followups-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 8. Modal Guiado de Cierre y Comisiones (Venta / Renta) -->
+  <dialog id="dialog-closing" class="apple-dialog max-w-2xl" closedby="closerequest" aria-labelledby="closing-dialog-title">
+    <div id="closing-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- 9. Modal Gestión de Asesores / Lista Blanca (ADMIN) -->
+  <dialog id="dialog-advisor-form" class="apple-dialog max-w-lg" closedby="closerequest" aria-labelledby="advisor-form-title">
+    <div id="advisor-form-content" class="flex flex-col max-h-[90vh]"></div>
+  </dialog>
+
+  <!-- Entry Point ES Module -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
