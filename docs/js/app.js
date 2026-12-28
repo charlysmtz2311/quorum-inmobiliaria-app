@@ -10,19 +10,19 @@ import { apiPost } from './api.js';
 import { initAuth } from './auth.js';
 import { showToast, refreshIcons, initDialogLightDismissFallback } from './ui.js';
 
-import { renderHomeView } from './modules/home.js';
-import { renderDashboardView, destroyDashboardCharts } from './modules/dashboard.js';
+import { renderHomeView } from './modules/home.js?v=2.2';
+import { renderDashboardView, destroyDashboardCharts } from './modules/dashboard.js?v=2.2';
 import {
   renderPropertiesView,
   openPropertyFormModal,
   openPropertyDetailModal,
-} from './modules/properties.js';
-import { renderMapView, destroyMapView } from './modules/map.js';
-import { renderPhotosView } from './modules/photos.js';
-import { renderClientsView } from './modules/crm.js';
-import { renderPortalsView } from './modules/portals.js';
-import { renderAdvisorsView } from './modules/advisors.js';
-import { openQuickWhatsAppLeadModal } from './modules/whatsapp.js';
+} from './modules/properties.js?v=2.2';
+import { renderMapView, destroyMapView } from './modules/map.js?v=2.2';
+import { renderPhotosView } from './modules/photos.js?v=2.2';
+import { renderClientsView } from './modules/crm.js?v=2.2';
+import { renderPortalsView } from './modules/portals.js?v=2.2';
+import { renderAdvisorsView } from './modules/advisors.js?v=2.2';
+import { openQuickWhatsAppLeadModal } from './modules/whatsapp.js?v=2.2';
 
 const ROUTE_META = {
   home: { title: 'Menú Principal', subtitle: 'Accesos rápidos y pulso comercial de Quorum Inmobiliaria' },

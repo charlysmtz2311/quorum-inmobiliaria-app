@@ -377,6 +377,14 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
                 Ver en Mapa
               </button>
             </div>
+            ${
+              prop.Latitud && prop.Longitud
+                ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${prop.Latitud},${prop.Longitud}`)}" target="_blank" rel="noopener" class="btn-secondary w-full text-xs py-2">
+                    <i data-lucide="navigation" class="w-3.5 h-3.5 text-apple-blue"></i>
+                    Abrir ruta en Google Maps
+                  </a>`
+                : ''
+            }
           </div>
         </div>
       </div>

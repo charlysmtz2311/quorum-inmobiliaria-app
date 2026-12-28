@@ -198,6 +198,7 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
 
       const img = prop.Foto_Principal_URL || FALLBACK_PROPERTY_IMG;
       const waUrl = buildPropertyWhatsAppUrl(prop, { advisorName: appState.user?.UserName });
+      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lng}`)}`;
 
       const popupEl = document.createElement('div');
       popupEl.innerHTML = `
@@ -210,8 +211,9 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
             <p class="text-sm font-bold text-quorum-navy leading-tight">${formatMXN(prop.Precio_MXN)}</p>
             <p class="text-xs font-semibold text-apple-ink line-clamp-2">${escapeHtml(prop.Titulo)}</p>
             <p class="text-[11px] text-apple-muted">${escapeHtml(prop.Colonia || 'Morelia')} · ${escapeHtml(prop.Tipo)}</p>
-            <div class="flex items-center gap-2 pt-1.5">
+            <div class="flex items-center gap-1.5 pt-1.5">
               <button type="button" class="btn-primary flex-1 py-1.5 text-xs" data-popup-detail="${escapeHtml(prop.ID_Propiedad)}">Ver Ficha</button>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener" class="btn-secondary py-1.5 px-2 text-xs" title="Abrir ubicación en Google Maps">Maps</a>
               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-whatsapp py-1.5 px-2.5 text-xs">WA</a>
             </div>
           </div>
