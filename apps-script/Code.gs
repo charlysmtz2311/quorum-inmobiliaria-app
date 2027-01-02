@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — ROUTER PRINCIPAL HTTP API (Code.gs)
+ * MACO INMOBILIARIA — ROUTER PRINCIPAL HTTP API (Code.gs)
  * ============================================================================
  * Endpoints:
  *  - GET  ?action=ping                         → Healthcheck público
@@ -196,7 +196,7 @@ function jsonResponse_(ok, data, errorObj) {
 function handleApiException_(err) {
   const code = (err && err.apiCode) ? err.apiCode : 'INTERNAL_ERROR';
   const message = (err && err.message) ? err.message : 'Error interno del servidor.';
-  Logger.log('[Quorum API Error] ' + code + ': ' + message);
+  Logger.log('[MACO API Error] ' + code + ': ' + message);
   return jsonResponse_(false, null, {
     code: code,
     message: message,

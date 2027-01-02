@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CIERRES, COMISIONES, DASHBOARD, LEGAL, RENTAS Y ASESORES
+ * MACO INMOBILIARIA — CIERRES, COMISIONES, DASHBOARD, LEGAL, RENTAS Y ASESORES
  * (ServicesClosing.gs)
  * ============================================================================
  */
@@ -63,9 +63,9 @@ function closeOperation_(user, payload) {
     }
 
     const comisionExterna = toNumber_(payload.Comision_Externa_MXN, 0);
-    const comisionNetaQuorum = Math.max(0, comisionTotal - comisionExterna);
+    const comisionNetaMACO = Math.max(0, comisionTotal - comisionExterna);
 
-    // Reparto de porcentajes sobre la comisión neta de Quorum
+    // Reparto de porcentajes sobre la comisión neta de MACO
     var pctInmob = toNumber_(payload.Pct_Inmobiliaria, 0.50);
     var pctAsesorCierre = toNumber_(payload.Pct_Asesor_Cierre, 0.50);
     var pctAsesorCaptador = toNumber_(payload.Pct_Asesor_Captador, 0);
@@ -79,9 +79,9 @@ function closeOperation_(user, payload) {
       throw createApiError_('VALIDATION_ERROR', 'La suma de porcentajes de reparto (Inmobiliaria + Asesor Cierre + Captador) no puede exceder 100%.');
     }
 
-    const comInmobMXN = Math.round(comisionNetaQuorum * pctInmob * 100) / 100;
-    const comCierreMXN = Math.round(comisionNetaQuorum * pctAsesorCierre * 100) / 100;
-    const comCaptadorMXN = Math.round(comisionNetaQuorum * pctAsesorCaptador * 100) / 100;
+    const comInmobMXN = Math.round(comisionNetaMACO * pctInmob * 100) / 100;
+    const comCierreMXN = Math.round(comisionNetaMACO * pctAsesorCierre * 100) / 100;
+    const comCaptadorMXN = Math.round(comisionNetaMACO * pctAsesorCaptador * 100) / 100;
 
     const year = Utilities.formatDate(new Date(), CONFIG.TIMEZONE, 'yyyy');
     const opId = generateNextId_(SHEETS.OPERACIONES, 'ID_Operacion', 'OP-' + year + '-', 3);

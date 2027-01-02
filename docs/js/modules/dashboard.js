@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — DASHBOARD ANALÍTICO Y COMISIONES (modules/dashboard.js)
+ * MACO INMOBILIARIA — DASHBOARD ANALÍTICO Y COMISIONES (modules/dashboard.js)
  * ============================================================================
  * Respeta privacidad estricta por rol:
  * - ADMIN: Resumen General (Operaciones, Total Comisiones, Comisión Inmobiliaria),
@@ -48,7 +48,7 @@ export function renderDashboardView(root) {
         {
           label: 'Comisión Inmobiliaria',
           value: formatMXN(resumen.comisionInmobiliariaMXN),
-          sub: 'Ingreso neto Quorum Inmobiliaria',
+          sub: 'Ingreso neto MACO Inmobiliaria',
           icon: 'landmark',
           highlight: true,
         },
@@ -125,7 +125,7 @@ export function renderDashboardView(root) {
                 : `
               <div class="flex items-end">
                 <div class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-apple-muted flex items-center gap-2">
-                  <i data-lucide="lock" class="w-3.5 h-3.5 text-quorum-navy"></i>
+                  <i data-lucide="lock" class="w-3.5 h-3.5 text-maco-navy"></i>
                   <span>Mostrando únicamente tus métricas</span>
                 </div>
               </div>`
@@ -152,14 +152,14 @@ export function renderDashboardView(root) {
         ${kpis
           .map(
             (k) => `
-          <div class="apple-card p-5 ${k.highlight ? 'bg-quorum-navy text-white border-quorum-navy' : ''}">
+          <div class="apple-card p-5 ${k.highlight ? 'bg-maco-navy text-white border-maco-navy' : ''}">
             <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold uppercase tracking-wider ${k.highlight ? 'text-quorum-gold' : 'text-apple-muted'}">${escapeHtml(k.label)}</p>
-              <div class="w-9 h-9 rounded-xl ${k.highlight ? 'bg-white/10 text-quorum-gold' : 'bg-slate-100 text-quorum-navy'} flex items-center justify-center">
+              <p class="text-xs font-semibold uppercase tracking-wider ${k.highlight ? 'text-maco-gold' : 'text-apple-muted'}">${escapeHtml(k.label)}</p>
+              <div class="w-9 h-9 rounded-xl ${k.highlight ? 'bg-white/10 text-maco-gold' : 'bg-slate-100 text-maco-navy'} flex items-center justify-center">
                 <i data-lucide="${k.icon}" class="w-4 h-4"></i>
               </div>
             </div>
-            <p class="text-2xl sm:text-3xl font-bold tracking-tight mt-3 ${k.highlight ? 'text-white' : 'text-quorum-navy'}">${escapeHtml(k.value)}</p>
+            <p class="text-2xl sm:text-3xl font-bold tracking-tight mt-3 ${k.highlight ? 'text-white' : 'text-maco-navy'}">${escapeHtml(k.value)}</p>
             <p class="text-xs mt-1.5 ${k.highlight ? 'text-slate-300' : 'text-apple-muted'}">${escapeHtml(k.sub)}</p>
           </div>`
           )
@@ -172,10 +172,10 @@ export function renderDashboardView(root) {
         <div class="apple-card p-5 sm:p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-base font-bold text-quorum-navy">Qué se vende más</h3>
+              <h3 class="text-base font-bold text-maco-navy">Qué se vende más</h3>
               <p class="text-xs text-apple-muted">Operaciones cerradas por tipo de inmueble</p>
             </div>
-            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-quorum-navy">7 categorías</span>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-maco-navy">7 categorías</span>
           </div>
           <div class="h-72 relative">
             <canvas id="chart-by-type"></canvas>
@@ -189,7 +189,7 @@ export function renderDashboardView(root) {
           <div class="apple-card p-5 sm:p-6">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-base font-bold text-quorum-navy">Operaciones por Asesor</h3>
+                <h3 class="text-base font-bold text-maco-navy">Operaciones por Asesor</h3>
                 <p class="text-xs text-apple-muted">Cantidad de cierres realizados en el periodo</p>
               </div>
             </div>
@@ -202,10 +202,10 @@ export function renderDashboardView(root) {
           <div class="apple-card p-5 sm:p-6 lg:col-span-2">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="text-base font-bold text-quorum-navy">Ventas por Asesor (Suma de Comisión Total)</h3>
+                <h3 class="text-base font-bold text-maco-navy">Ventas por Asesor (Suma de Comisión Total)</h3>
                 <p class="text-xs text-apple-muted">Comisión bruta generada por asesor en MXN</p>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-quorum-goldLight text-quorum-navy border border-quorum-gold/40">Vista Admin</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-maco-goldLight text-maco-navy border border-maco-gold/40">Vista Admin</span>
             </div>
             <div class="h-72 relative">
               <canvas id="chart-comm-advisor"></canvas>
@@ -219,7 +219,7 @@ export function renderDashboardView(root) {
       <section class="apple-card overflow-hidden">
         <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 class="text-base font-bold text-quorum-navy">Historial de Operaciones del Periodo</h3>
+            <h3 class="text-base font-bold text-maco-navy">Historial de Operaciones del Periodo</h3>
             <p class="text-xs text-apple-muted">${ops.length} ${ops.length === 1 ? 'operación encontrada' : 'operaciones encontradas'}</p>
           </div>
         </div>
@@ -237,7 +237,7 @@ export function renderDashboardView(root) {
                   ${user.isAdmin ? '<th class="px-5 py-3 font-semibold">Asesor</th>' : ''}
                   <th class="px-5 py-3 font-semibold text-right">Cierre MXN</th>
                   <th class="px-5 py-3 font-semibold text-right">${user.isAdmin ? 'Com. Total' : 'Mi Comisión'}</th>
-                  ${user.isAdmin ? '<th class="px-5 py-3 font-semibold text-right">Com. Quorum</th>' : ''}
+                  ${user.isAdmin ? '<th class="px-5 py-3 font-semibold text-right">Com. MACO</th>' : ''}
                   <th class="px-5 py-3 font-semibold">Cobro</th>
                 </tr>
               </thead>
@@ -247,15 +247,15 @@ export function renderDashboardView(root) {
                     (o) => `
                   <tr class="hover:bg-slate-50/60 transition">
                     <td class="px-5 py-3.5 whitespace-nowrap text-xs text-apple-muted">${escapeHtml(formatDateES(o.Fecha_Cierre))}</td>
-                    <td class="px-5 py-3.5 font-medium text-quorum-navy max-w-[240px] truncate">${escapeHtml(o._meta?.propiedadTitulo || o.ID_Propiedad)}</td>
+                    <td class="px-5 py-3.5 font-medium text-maco-navy max-w-[240px] truncate">${escapeHtml(o._meta?.propiedadTitulo || o.ID_Propiedad)}</td>
                     <td class="px-5 py-3.5 text-slate-700 whitespace-nowrap">${escapeHtml(o._meta?.clienteNombre || o.ID_Cliente)}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap">
-                      <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-quorum-navy">${escapeHtml(o.Tipo_Operacion)} · ${escapeHtml(o.Tipo_Inmueble_Snap)}</span>
+                      <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-maco-navy">${escapeHtml(o.Tipo_Operacion)} · ${escapeHtml(o.Tipo_Inmueble_Snap)}</span>
                     </td>
                     ${user.isAdmin ? `<td class="px-5 py-3.5 whitespace-nowrap text-slate-700">${escapeHtml(o._meta?.asesorCierreNombre || o.ID_Asesor_Cierre)}</td>` : ''}
-                    <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-quorum-navy">${formatMXN(o.Precio_Cierre_MXN)}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-maco-navy">${formatMXN(o.Precio_Cierre_MXN)}</td>
                     <td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-emerald-700">${formatMXN(user.isAdmin ? o.Comision_Total_MXN : o.Mi_Comision_MXN)}</td>
-                    ${user.isAdmin ? `<td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-quorum-gold">${formatMXN(o.Comision_Inmobiliaria_MXN)}</td>` : ''}
+                    ${user.isAdmin ? `<td class="px-5 py-3.5 whitespace-nowrap text-right font-semibold text-maco-gold">${formatMXN(o.Comision_Inmobiliaria_MXN)}</td>` : ''}
                     <td class="px-5 py-3.5 whitespace-nowrap">
                       <span class="text-xs px-2.5 py-0.5 rounded-full font-medium ${o.Estatus_Cobro === 'Cobrada' || o.Estatus_Cobro === 'Liquidada a Asesor' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">${escapeHtml(o.Estatus_Cobro || 'Pendiente')}</span>
                     </td>
@@ -268,7 +268,7 @@ export function renderDashboardView(root) {
             : `
           <div class="p-10 text-center">
             <i data-lucide="bar-chart-2" class="w-10 h-10 text-slate-300 mx-auto mb-3"></i>
-            <p class="text-sm font-semibold text-quorum-navy">Sin operaciones cerradas en este periodo</p>
+            <p class="text-sm font-semibold text-maco-navy">Sin operaciones cerradas en este periodo</p>
             <p class="text-xs text-apple-muted mt-1">Amplía el rango de fechas o registra un cierre desde una propiedad disponible.</p>
           </div>`
         }
@@ -341,7 +341,7 @@ function renderCharts(dash, user) {
             {
               label: 'Operaciones',
               data: rows.map((r) => r.operaciones),
-              backgroundColor: ['#0F223D', '#C5A059', '#0071E3', '#3B5B8A', '#64748B', '#10B981', '#94A3B8'],
+              backgroundColor: ['#0A1628', '#E0A92D', '#132643', '#3B5B8A', '#64748B', '#10B981', '#94A3B8'],
               borderRadius: 8,
               maxBarThickness: 28,
             },
@@ -355,7 +355,7 @@ function renderCharts(dash, user) {
             legend: { display: false },
           },
           scales: {
-            x: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: 'rgba(15,34,61,0.06)' } },
+            x: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: 'rgba(10, 22, 40,0.06)' } },
             y: { ticks: { font: commonFont }, grid: { display: false } },
           },
         },
@@ -379,7 +379,7 @@ function renderCharts(dash, user) {
             {
               label: 'Operaciones cerradas',
               data: advisorsData.length ? advisorsData.map((a) => a.operaciones) : [0],
-              backgroundColor: '#0F223D',
+              backgroundColor: '#0A1628',
               borderRadius: 10,
               maxBarThickness: 42,
             },
@@ -390,7 +390,7 @@ function renderCharts(dash, user) {
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            y: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: 'rgba(15,34,61,0.06)' } },
+            y: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: 'rgba(10, 22, 40,0.06)' } },
             x: { ticks: { font: commonFont }, grid: { display: false } },
           },
         },
@@ -410,7 +410,7 @@ function renderCharts(dash, user) {
             {
               label: 'Comisión Total (MXN)',
               data: advisorsData.length ? advisorsData.map((a) => a.comisionTotalMXN) : [0],
-              backgroundColor: '#C5A059',
+              backgroundColor: '#E0A92D',
               borderRadius: 10,
               maxBarThickness: 48,
             },
@@ -434,7 +434,7 @@ function renderCharts(dash, user) {
                 font: commonFont,
                 callback: (v) => formatMXN(v),
               },
-              grid: { color: 'rgba(15,34,61,0.06)' },
+              grid: { color: 'rgba(10, 22, 40,0.06)' },
             },
             x: { ticks: { font: commonFont }, grid: { display: false } },
           },

@@ -1,15 +1,15 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CONFIGURACIÓN CENTRAL Y ESQUEMAS (Config.gs)
+ * MACO INMOBILIARIA — CONFIGURACIÓN CENTRAL Y ESQUEMAS (Config.gs)
  * ============================================================================
- * Base de datos maestra: Quorum_Inmobiliaria_DB_Maestra (11 pestañas)
+ * Base de datos maestra: MACO_Inmobiliaria_DB_Maestra (11 pestañas)
  */
 
 const CONFIG = {
-  APP_NAME: 'Quorum Inmobiliaria API',
+  APP_NAME: 'MACO Inmobiliaria API',
   APP_VERSION: '2.0.0',
   TIMEZONE: 'America/Mexico_City',
-  // ID de tu Google Sheet maestro creado en 01_Quorum_Inmobiliaria/
+  // ID de tu Google Sheet maestro creado en 02_MACO_Inmobiliaria/
   DEFAULT_SPREADSHEET_ID: '17qydwPYW-QeIIqbeZgoqLPX0vVmAZF_0irM_nBx5kVI',
   // ID de la carpeta 02_Inventario_Propiedades en tu Google Drive
   DEFAULT_PHOTOS_FOLDER_ID: '1xtFJ5LCAWt5R0VvGYifzs0jNXL3hj82d',
@@ -17,8 +17,8 @@ const CONFIG = {
   CACHE_TTL_SECONDS: 300,
   // Tiempo de vida del caché de verificación de Google ID Token (20 minutos)
   TOKEN_CACHE_TTL_SECONDS: 1200,
-  // WhatsApp oficial unificado de Quorum Inmobiliaria
-  OFFICIAL_WHATSAPP: '524432467109',
+  // WhatsApp oficial unificado de MACO Inmobiliaria
+  OFFICIAL_WHATSAPP: '524431043278',
 };
 
 const SHEETS = {
@@ -148,10 +148,10 @@ function configurarSecretosIniciales() {
   props.setProperties({
     SPREADSHEET_ID: CONFIG.DEFAULT_SPREADSHEET_ID,
     PHOTOS_FOLDER_ID: CONFIG.DEFAULT_PHOTOS_FOLDER_ID,
-    // Client ID de OAuth 2.0 oficial (Quorum Web GitHub)
+    // Client ID de OAuth 2.0 oficial (MACO Web GitHub)
     GOOGLE_CLIENT_ID: '212690342914-fjskbl3p1543unmr11auomne0r2ti8r8.apps.googleusercontent.com',
     // Clave secreta aleatoria para proteger el webhook de WhatsApp / Kommo CRM
-    WEBHOOK_SECRET: 'quorum_wh_' + Utilities.getUuid().replace(/-/g, '').slice(0, 24),
+    WEBHOOK_SECRET: 'maco_wh_' + Utilities.getUuid().replace(/-/g, '').slice(0, 24),
   });
   Logger.log('Propiedades guardadas correctamente. Revisa Configuración del proyecto > Propiedades de secuencia de comandos.');
 }

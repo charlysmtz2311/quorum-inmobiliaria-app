@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — ORQUESTADOR Y ROUTER PRINCIPAL (app.js)
+ * MACO INMOBILIARIA — ORQUESTADOR Y ROUTER PRINCIPAL (app.js)
  * ============================================================================
  */
 
@@ -10,22 +10,22 @@ import { apiPost } from './api.js';
 import { initAuth } from './auth.js';
 import { showToast, refreshIcons, initDialogLightDismissFallback } from './ui.js';
 
-import { renderHomeView } from './modules/home.js?v=2.2';
-import { renderDashboardView, destroyDashboardCharts } from './modules/dashboard.js?v=2.2';
+import { renderHomeView } from './modules/home.js?v=3.0';
+import { renderDashboardView, destroyDashboardCharts } from './modules/dashboard.js?v=3.0';
 import {
   renderPropertiesView,
   openPropertyFormModal,
   openPropertyDetailModal,
-} from './modules/properties.js?v=2.2';
-import { renderMapView, destroyMapView } from './modules/map.js?v=2.2';
-import { renderPhotosView } from './modules/photos.js?v=2.2';
-import { renderClientsView } from './modules/crm.js?v=2.2';
-import { renderPortalsView } from './modules/portals.js?v=2.2';
-import { renderAdvisorsView } from './modules/advisors.js?v=2.2';
-import { openQuickWhatsAppLeadModal } from './modules/whatsapp.js?v=2.2';
+} from './modules/properties.js?v=3.0';
+import { renderMapView, destroyMapView } from './modules/map.js?v=3.0';
+import { renderPhotosView } from './modules/photos.js?v=3.0';
+import { renderClientsView } from './modules/crm.js?v=3.0';
+import { renderPortalsView } from './modules/portals.js?v=3.0';
+import { renderAdvisorsView } from './modules/advisors.js?v=3.0';
+import { openQuickWhatsAppLeadModal } from './modules/whatsapp.js?v=3.0';
 
 const ROUTE_META = {
-  home: { title: 'Menú Principal', subtitle: 'Accesos rápidos y pulso comercial de Quorum Inmobiliaria' },
+  home: { title: 'Menú Principal', subtitle: 'Accesos rápidos y pulso comercial de MACO Inmobiliaria' },
   dashboard: { title: 'Dashboard', subtitle: 'Métricas de cierres, comisiones y desempeño por tipo y asesor' },
   properties: { title: 'Propiedades Activas', subtitle: 'Catálogo comercial disponible y apartado en Morelia' },
   map: { title: 'Ubicación (Mapa)', subtitle: 'Vista interactiva de mapa y satélite en Morelia y alrededores' },
@@ -36,11 +36,19 @@ const ROUTE_META = {
   advisors: { title: 'Asesores y Accesos', subtitle: 'Lista blanca de correos Google autorizados y control de roles' },
 };
 
+function dismissSplash() {
+  const splash = document.getElementById('app-splash');
+  if (!splash) return;
+  splash.classList.add('is-hidden');
+  setTimeout(() => splash.remove(), 400);
+}
+
 function boot() {
   initDialogLightDismissFallback();
   bindGlobalNavigation();
   bindGlobalControls();
   refreshIcons();
+  setTimeout(dismissSplash, 600);
 
   initAuth(() => {
     updateSidebarBadges();
@@ -129,7 +137,7 @@ export function navigate(route, params = {}) {
   });
   document.querySelectorAll('.mobile-nav-item').forEach((btn) => {
     const isActive = btn.dataset.route === route;
-    btn.classList.toggle('text-quorum-navy', isActive);
+    btn.classList.toggle('text-maco-navy', isActive);
     btn.classList.toggle('font-bold', isActive);
     btn.classList.toggle('text-apple-muted', !isActive);
   });

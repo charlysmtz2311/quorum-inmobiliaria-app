@@ -1,27 +1,29 @@
 /* ============================================================================
-   QUORUM INMOBILIARIA — SISTEMA DE DISEÑO APPLE × QUORUM (styles.css)
-   Canvas claro Apple (#F5F5F7), Azul Marino Profundo (#0F223D),
-   Dorado Champagne (#C5A059) y Azul Apple (#0071E3).
+   MACO INMOBILIARIA — SISTEMA DE DISEÑO APPLE × MACO (styles.css)
+   Canvas claro Apple (#FAF9F6), Azul Marino Profundo (#0A1628),
+   Dorado Cepillado (#E0A92D) y Marfil Editorial. Tipografía Inter 700.
    ============================================================================ */
 
 :root {
-  --apple-bg: #F5F5F7;
+  --apple-bg: #FAF9F6;
   --apple-surface: #FFFFFF;
   --apple-surface-glass: rgba(255, 255, 255, 0.78);
   --apple-ink: #1D1D1F;
   --apple-muted: #6E6E73;
-  --apple-border: rgba(15, 34, 61, 0.08);
-  --apple-blue: #0071E3;
-  --apple-blue-hover: #0077ED;
+  --apple-border: rgba(10, 22, 40, 0.08);
+  --apple-blue: #0A1628;
+  --apple-blue-hover: #132643;
+  --maco-gold-hover: #C99522;
+  --maco-ivory: #FAF9F6;
 
-  --quorum-navy: #0F223D;
-  --quorum-navy-soft: #1B365D;
-  --quorum-gold: #C5A059;
-  --quorum-gold-soft: #FBF7EE;
+  --maco-navy: #0A1628;
+  --maco-navy-soft: #132643;
+  --maco-gold: #E0A92D;
+  --maco-gold-soft: #FDF6E3;
 
-  --shadow-card: 0 2px 10px rgba(15, 34, 61, 0.04), 0 1px 2px rgba(15, 34, 61, 0.03);
-  --shadow-card-hover: 0 12px 30px rgba(15, 34, 61, 0.09), 0 2px 6px rgba(15, 34, 61, 0.04);
-  --shadow-modal: 0 28px 64px rgba(15, 34, 61, 0.22), 0 4px 16px rgba(15, 34, 61, 0.08);
+  --shadow-card: 0 2px 10px rgba(10, 22, 40, 0.04), 0 1px 2px rgba(10, 22, 40, 0.03);
+  --shadow-card-hover: 0 12px 30px rgba(10, 22, 40, 0.09), 0 2px 6px rgba(10, 22, 40, 0.04);
+  --shadow-modal: 0 28px 64px rgba(10, 22, 40, 0.22), 0 4px 16px rgba(10, 22, 40, 0.08);
   --radius-card: 20px;
 }
 
@@ -58,7 +60,7 @@ html, body {
 .apple-card-interactive:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
-  border-color: rgba(15, 34, 61, 0.14);
+  border-color: rgba(10, 22, 40, 0.14);
 }
 
 /* ── Navegación lateral estilo macOS ── */
@@ -80,20 +82,20 @@ html, body {
 }
 
 .nav-item:hover {
-  background: rgba(15, 34, 61, 0.05);
-  color: var(--quorum-navy);
+  background: rgba(10, 22, 40, 0.05);
+  color: var(--maco-navy);
 }
 
 .nav-item.active {
-  background: var(--quorum-navy);
+  background: var(--maco-navy);
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(15, 34, 61, 0.18);
+  box-shadow: 0 4px 12px rgba(10, 22, 40, 0.18);
 }
 
 .nav-item.active i,
 .nav-item.active svg {
-  color: var(--quorum-gold);
+  color: var(--maco-gold);
 }
 
 /* ── Controles segmentados estilo iOS ── */
@@ -102,7 +104,7 @@ html, body {
   align-items: center;
   padding: 3px;
   border-radius: 12px;
-  background: rgba(15, 34, 61, 0.06);
+  background: rgba(10, 22, 40, 0.06);
   gap: 2px;
 }
 
@@ -121,12 +123,12 @@ html, body {
 
 .segmented-btn.active {
   background: #FFFFFF;
-  color: var(--quorum-navy);
+  color: var(--maco-navy);
   font-weight: 600;
-  box-shadow: 0 1px 4px rgba(15, 34, 61, 0.12);
+  box-shadow: 0 1px 4px rgba(10, 22, 40, 0.12);
 }
 
-/* ── Botones estilo Apple × Quorum ── */
+/* ── Botones estilo Apple × MACO ── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -136,16 +138,17 @@ html, body {
   border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 600;
-  background: var(--quorum-navy);
-  color: #FFFFFF;
+  background: var(--maco-gold);
+  color: var(--maco-navy);
+  font-weight: 700;
   border: none;
   cursor: pointer;
   transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
 }
 
 .btn-primary:hover {
-  background: var(--quorum-navy-soft);
-  box-shadow: 0 6px 16px rgba(15, 34, 61, 0.22);
+  background: var(--maco-gold-hover);
+  box-shadow: 0 6px 16px rgba(10, 22, 40, 0.22);
 }
 
 .btn-primary:active {
@@ -182,15 +185,15 @@ html, body {
   font-size: 0.875rem;
   font-weight: 500;
   background: #FFFFFF;
-  color: var(--quorum-navy);
-  border: 1px solid rgba(15, 34, 61, 0.14);
+  color: var(--maco-navy);
+  border: 1px solid rgba(10, 22, 40, 0.14);
   cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .btn-secondary:hover {
   background: #F9FAFB;
-  border-color: rgba(15, 34, 61, 0.28);
+  border-color: rgba(10, 22, 40, 0.28);
 }
 
 .btn-whatsapp {
@@ -218,7 +221,7 @@ html, body {
   width: 100%;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(15, 34, 61, 0.14);
+  border: 1px solid rgba(10, 22, 40, 0.14);
   background: #FFFFFF;
   color: var(--apple-ink);
   font-size: 0.9rem;
@@ -227,8 +230,8 @@ html, body {
 }
 
 .apple-input:focus {
-  border-color: var(--apple-blue);
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+  border-color: var(--maco-gold);
+  box-shadow: 0 0 0 3px rgba(224, 169, 45, 0.28);
 }
 
 .apple-input:user-invalid {
@@ -247,7 +250,7 @@ html, body {
 /* ── Native <dialog> modals (Modern Web Guidance: overscroll-behavior) ── */
 dialog.apple-dialog {
   padding: 0;
-  border: 1px solid rgba(15, 34, 61, 0.08);
+  border: 1px solid rgba(10, 22, 40, 0.08);
   border-radius: 24px;
   background: #FFFFFF;
   color: var(--apple-ink);
@@ -270,7 +273,7 @@ dialog.apple-dialog:modal {
 }
 
 dialog.apple-dialog::backdrop {
-  background: rgba(15, 34, 61, 0.44);
+  background: rgba(10, 22, 40, 0.44);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   overflow: hidden;
@@ -309,10 +312,10 @@ dialog.apple-dialog::backdrop {
   max-width: 390px;
   padding: 12px 16px;
   border-radius: 16px;
-  background: rgba(15, 34, 61, 0.94);
+  background: rgba(10, 22, 40, 0.94);
   color: #FFFFFF;
   backdrop-filter: blur(14px);
-  box-shadow: 0 14px 32px rgba(15, 34, 61, 0.25);
+  box-shadow: 0 14px 32px rgba(10, 22, 40, 0.25);
   font-size: 0.86rem;
   font-weight: 500;
   animation: toastSlide 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -323,8 +326,8 @@ dialog.apple-dialog::backdrop {
 }
 
 .apple-toast.toast-success {
-  background: rgba(15, 34, 61, 0.95);
-  border-left: 4px solid var(--quorum-gold);
+  background: rgba(10, 22, 40, 0.95);
+  border-left: 4px solid var(--maco-gold);
 }
 
 @keyframes toastSlide {
@@ -342,8 +345,8 @@ dialog.apple-dialog::backdrop {
   border-radius: 18px !important;
   padding: 0 !important;
   overflow: hidden;
-  box-shadow: 0 16px 36px rgba(15, 34, 61, 0.22) !important;
-  border: 1px solid rgba(15, 34, 61, 0.08);
+  box-shadow: 0 16px 36px rgba(10, 22, 40, 0.22) !important;
+  border: 1px solid rgba(10, 22, 40, 0.08);
 }
 
 .leaflet-popup-content {
@@ -351,7 +354,7 @@ dialog.apple-dialog::backdrop {
   width: 268px !important;
 }
 
-.quorum-pin {
+.maco-pin {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -360,10 +363,10 @@ dialog.apple-dialog::backdrop {
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   border: 2.5px solid #FFFFFF;
-  box-shadow: 0 6px 16px rgba(15, 34, 61, 0.32);
+  box-shadow: 0 6px 16px rgba(10, 22, 40, 0.32);
 }
 
-.quorum-pin > span {
+.maco-pin > span {
   transform: rotate(45deg);
   font-size: 13px;
   font-weight: 700;
@@ -405,11 +408,11 @@ dialog.apple-dialog::backdrop {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 34, 61, 0.16);
+  background: rgba(10, 22, 40, 0.16);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 34, 61, 0.28);
+  background: rgba(10, 22, 40, 0.28);
 }
 
 /* Espacio inferior para tab bar en móvil */
@@ -418,3 +421,31 @@ dialog.apple-dialog::backdrop {
     padding-bottom: 92px;
   }
 }
+
+
+/* Tipografía MACO: Inter 700 en encabezados */
+h1, h2, h3, h4 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-weight: 700;
+}
+
+/* Splash de arranque MACO */
+#app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--maco-ivory);
+  transition: opacity 320ms ease, visibility 320ms ease;
+}
+#app-splash img { width: 144px; height: 144px; }
+#app-splash .splash-bar {
+  width: 96px; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--maco-navy) 50%, var(--maco-gold) 50%);
+}
+#app-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #app-splash { transition: none; } }

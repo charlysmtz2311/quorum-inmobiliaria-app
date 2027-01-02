@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — AUTENTICACIÓN GOOGLE SIGN-IN Y ROLES (Auth.gs)
+ * MACO INMOBILIARIA — AUTENTICACIÓN GOOGLE SIGN-IN Y ROLES (Auth.gs)
  * ============================================================================
  * Política de acceso: LISTA BLANCA ESTRICTA.
  * Solo pueden ingresar usuarios cuyo correo de Google esté registrado
@@ -88,14 +88,14 @@ function authenticateRequest_(idToken) {
   if (!match) {
     throw createApiError_(
       'FORBIDDEN_NOT_WHITELISTED',
-      'Acceso restringido: el correo ' + googleUser.email + ' no está registrado en Quorum Inmobiliaria. Solicita tu alta a un administrador.'
+      'Acceso restringido: el correo ' + googleUser.email + ' no está registrado en MACO Inmobiliaria. Solicita tu alta a un administrador.'
     );
   }
 
   if (!toBool_(match.UserActive)) {
     throw createApiError_(
       'FORBIDDEN_INACTIVE',
-      'Tu cuenta (' + googleUser.email + ') está desactivada. Contacta al administrador de Quorum Inmobiliaria.'
+      'Tu cuenta (' + googleUser.email + ') está desactivada. Contacta al administrador de MACO Inmobiliaria.'
     );
   }
 

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — UTILIDADES UI, SEGURIDAD XSS Y FORMATO (ui.js)
+ * MACO INMOBILIARIA — UTILIDADES UI, SEGURIDAD XSS Y FORMATO (ui.js)
  * ============================================================================
  */
 
@@ -47,8 +47,8 @@ export function formatDateES(iso) {
  * Iniciales para avatares.
  */
 export function getInitials(name) {
-  const parts = String(name || 'Q').trim().split(/\s+/);
-  return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'Q';
+  const parts = String(name || 'M').trim().split(/\s+/);
+  return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'M';
 }
 
 /**
@@ -60,17 +60,17 @@ export const FALLBACK_PROPERTY_IMG =
     `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#0F223D"/>
-          <stop offset="100%" stop-color="#1E3A5F"/>
+          <stop offset="0%" stop-color="#0A1628"/>
+          <stop offset="100%" stop-color="#132643"/>
         </linearGradient>
       </defs>
       <rect width="800" height="520" fill="url(#bg)"/>
-      <g fill="#C5A059" opacity="0.28">
+      <g fill="#E0A92D" opacity="0.28">
         <path d="M325 320V215L365 182V320H325Z"/>
         <path d="M378 320V162L428 190V320H378Z"/>
         <path d="M440 320V225L475 205V320H440Z"/>
       </g>
-      <text x="400" y="365" text-anchor="middle" fill="#FFFFFF" opacity="0.72" font-family="Inter,sans-serif" font-size="20" font-weight="600">Quorum Inmobiliaria · Sin fotografía</text>
+      <text x="400" y="365" text-anchor="middle" fill="#FFFFFF" opacity="0.72" font-family="Inter,sans-serif" font-size="20" font-weight="600">MACO Inmobiliaria · Sin fotografía</text>
     </svg>`
   );
 
@@ -81,7 +81,7 @@ export function getStatusBadgeHTML(status) {
   const map = {
     Disponible: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
     Apartada: 'bg-amber-50 text-amber-800 border-amber-200/80',
-    Vendida: 'bg-quorum-navy text-white border-quorum-navy',
+    Vendida: 'bg-maco-navy text-white border-maco-navy',
     Rentada: 'bg-sky-50 text-sky-800 border-sky-200/80',
     Retirada: 'bg-slate-100 text-slate-600 border-slate-200',
   };
@@ -90,13 +90,13 @@ export function getStatusBadgeHTML(status) {
 }
 
 /**
- * Genera un enlace dinámico wa.me respetando el Manual de Marca de Quorum:
+ * Genera un enlace dinámico wa.me respetando el Manual de Marca de MACO:
  * nunca expone calle/número privado ni coordenadas exactas en mensajes públicos.
  */
 export function buildPropertyWhatsAppUrl(prop, { clientName = '', clientPhone = '', advisorName = '' } = {}) {
   const phone = String(clientPhone || APP_CONFIG.OFFICIAL_WHATSAPP).replace(/\D/g, '');
   const greeting = clientName ? `Hola ${clientName}, ` : 'Hola, ';
-  const advisor = advisorName ? `te saluda ${advisorName} de Quorum Inmobiliaria.` : 'te saludamos de Quorum Inmobiliaria.';
+  const advisor = advisorName ? `te saluda ${advisorName} de MACO Inmobiliaria.` : 'te saludamos de MACO Inmobiliaria.';
   const lines = [
     `${greeting}${advisor}`,
     `Te comparto la ficha de *${prop.Titulo || 'Propiedad'}* (${prop.Operacion || 'Venta'}) en ${prop.Colonia || 'Morelia'}, ${prop.Municipio || 'Morelia'}:`,
@@ -125,7 +125,7 @@ export function showToast(message, type = 'success', duration = 3600) {
   const icon = type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2';
   toast.className = `apple-toast toast-${type}`;
   toast.innerHTML = `
-    <i data-lucide="${icon}" class="w-4 h-4 shrink-0 ${type === 'success' ? 'text-quorum-gold' : 'text-white'}"></i>
+    <i data-lucide="${icon}" class="w-4 h-4 shrink-0 ${type === 'success' ? 'text-maco-gold' : 'text-white'}"></i>
     <span class="leading-snug">${escapeHtml(message)}</span>
   `;
   container.appendChild(toast);

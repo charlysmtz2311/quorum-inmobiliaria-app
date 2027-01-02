@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — SERVICIOS DE PROPIEDADES, FOTOS Y PORTALES
+ * MACO INMOBILIARIA — SERVICIOS DE PROPIEDADES, FOTOS Y PORTALES
  * (ServicesProperties.gs)
  * ============================================================================
  */

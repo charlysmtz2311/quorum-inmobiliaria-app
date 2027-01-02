@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — GESTIÓN DE ASESORES Y LISTA BLANCA GOOGLE (advisors.js)
+ * MACO INMOBILIARIA — GESTIÓN DE ASESORES Y LISTA BLANCA GOOGLE (advisors.js)
  * ============================================================================
  * Exclusivo para usuarios con rol ADMIN.
  * Controla exactamente qué correos de Google tienen permiso para ingresar.
@@ -24,11 +24,11 @@ export function renderAdvisorsView(root, { onDataChanged }) {
       <!-- Cabecera informativa de seguridad -->
       <section class="apple-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-quorum-navy text-quorum-gold flex items-center justify-center shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-maco-navy text-maco-gold flex items-center justify-center shrink-0">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
           </div>
           <div>
-            <h2 class="text-base font-bold text-quorum-navy">Lista Blanca de Correos Autorizados</h2>
+            <h2 class="text-base font-bold text-maco-navy">Lista Blanca de Correos Autorizados</h2>
             <p class="text-xs text-apple-muted mt-0.5 max-w-xl">
               Solo las cuentas de Google listadas aquí con estado <strong>Activo</strong> pueden iniciar sesión. Actualmente hay <strong>${activeCount}</strong> de <strong>${advisors.length}</strong> cuentas activas.
             </p>
@@ -67,11 +67,11 @@ export function renderAdvisorsView(root, { onDataChanged }) {
                     <tr class="hover:bg-slate-50/60 transition">
                       <td class="px-5 py-3.5">
                         <div class="flex items-center gap-3">
-                          <div class="w-9 h-9 rounded-full bg-quorum-navy text-white text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden">
+                          <div class="w-9 h-9 rounded-full bg-maco-navy text-white text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden">
                             ${a.Foto_Perfil_URL ? `<img src="${escapeHtml(a.Foto_Perfil_URL)}" alt="${escapeHtml(a.UserName)}" class="w-full h-full object-cover">` : escapeHtml(getInitials(a.UserName))}
                           </div>
                           <div>
-                            <p class="font-semibold text-quorum-navy">${escapeHtml(a.UserName)} ${isSelf ? '<span class="text-[10px] text-quorum-gold font-bold">(Tú)</span>' : ''}</p>
+                            <p class="font-semibold text-maco-navy">${escapeHtml(a.UserName)} ${isSelf ? '<span class="text-[10px] text-maco-gold font-bold">(Tú)</span>' : ''}</p>
                             <p class="text-[11px] font-mono text-apple-muted">${escapeHtml(a.UserId)}</p>
                           </div>
                         </div>
@@ -80,12 +80,12 @@ export function renderAdvisorsView(root, { onDataChanged }) {
                       <td class="px-5 py-3.5">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           a.UserRole === 'ADMIN'
-                            ? 'bg-quorum-navy text-quorum-gold'
-                            : 'bg-slate-100 text-quorum-navy'
+                            ? 'bg-maco-navy text-maco-gold'
+                            : 'bg-slate-100 text-maco-navy'
                         }">${escapeHtml(a.UserRole)}</span>
                       </td>
                       <td class="px-5 py-3.5 text-xs text-slate-600">${escapeHtml(a.Telefono_WhatsApp || '—')}</td>
-                      <td class="px-5 py-3.5 text-right font-semibold text-quorum-navy">${pctDisplay}</td>
+                      <td class="px-5 py-3.5 text-right font-semibold text-maco-navy">${pctDisplay}</td>
                       <td class="px-5 py-3.5">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                           isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
@@ -168,7 +168,7 @@ function openAdvisorFormModal(existing, onSaved) {
 
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-      <h1 id="advisor-form-title" class="text-base font-bold text-quorum-navy">
+      <h1 id="advisor-form-title" class="text-base font-bold text-maco-navy">
         ${isEdit ? `Editar Asesor · ${escapeHtml(a.UserId)}` : 'Autorizar Nuevo Correo de Google'}
       </h1>
       <form method="dialog">
@@ -178,7 +178,7 @@ function openAdvisorFormModal(existing, onSaved) {
       </form>
     </div>
 
-    <form id="quorum-advisor-form" class="p-6 space-y-4">
+    <form id="maco-advisor-form" class="p-6 space-y-4">
       <div>
         <label for="adv-name" class="apple-label">Nombre completo *</label>
         <input id="adv-name" name="UserName" type="text" required class="apple-input" placeholder="Ej. Sofía Mendoza" value="${escapeHtml(a.UserName)}">
@@ -203,19 +203,19 @@ function openAdvisorFormModal(existing, onSaved) {
         </div>
         <div>
           <label for="adv-wa" class="apple-label">WhatsApp (10 dígitos)</label>
-          <input id="adv-wa" name="Telefono_WhatsApp" type="tel" class="apple-input" placeholder="443 246 7109" value="${escapeHtml(a.Telefono_WhatsApp || '')}">
+          <input id="adv-wa" name="Telefono_WhatsApp" type="tel" class="apple-input" placeholder="443 104 3278" value="${escapeHtml(a.Telefono_WhatsApp || '')}">
         </div>
       </div>
 
       <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-        <input id="adv-active" type="checkbox" class="w-4 h-4 accent-quorum-navy" ${a.UserActive !== false ? 'checked' : ''}>
-        <span class="text-sm font-medium text-quorum-navy">Cuenta activa (permitir inicio de sesión con Google)</span>
+        <input id="adv-active" type="checkbox" class="w-4 h-4 accent-maco-navy" ${a.UserActive !== false ? 'checked' : ''}>
+        <span class="text-sm font-medium text-maco-navy">Cuenta activa (permitir inicio de sesión con Google)</span>
       </label>
 
       <div class="pt-2 flex items-center justify-end gap-2">
         <button id="adv-cancel" type="button" class="btn-secondary text-sm">Cancelar</button>
         <button id="adv-submit" type="submit" class="btn-primary text-sm">
-          <i data-lucide="shield-check" class="w-4 h-4 text-quorum-gold"></i>
+          <i data-lucide="shield-check" class="w-4 h-4 text-maco-gold"></i>
           ${isEdit ? 'Guardar Cambios' : 'Autorizar Acceso'}
         </button>
       </div>
@@ -224,7 +224,7 @@ function openAdvisorFormModal(existing, onSaved) {
 
   content.querySelector('#adv-cancel')?.addEventListener('click', () => dialog.close());
 
-  content.querySelector('#quorum-advisor-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-advisor-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const btn = content.querySelector('#adv-submit');

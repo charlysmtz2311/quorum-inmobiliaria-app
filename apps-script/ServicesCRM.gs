@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — SERVICIOS DE CRM, PROPIETARIOS, SEGUIMIENTOS Y WHATSAPP
+ * MACO INMOBILIARIA — SERVICIOS DE CRM, PROPIETARIOS, SEGUIMIENTOS Y WHATSAPP
  * (ServicesCRM.gs)
  * ============================================================================
  * Privacidad estricta en servidor:

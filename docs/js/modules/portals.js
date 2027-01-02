@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CONTROL VISUAL DE PUBLICACIÓN EN PORTALES
+ * MACO INMOBILIARIA — CONTROL VISUAL DE PUBLICACIÓN EN PORTALES
  * (modules/portals.js)
  * ============================================================================
  */
@@ -50,7 +50,7 @@ export function renderPortalsView(root, { onDataChanged }) {
           : `
         <section class="apple-card p-12 text-center">
           <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-500 mx-auto mb-3"></i>
-          <h3 class="text-base font-bold text-quorum-navy">
+          <h3 class="text-base font-bold text-maco-navy">
             ${portalViewFilter === 'alerta' ? '¡Todo limpio! Ninguna propiedad cerrada tiene anuncios activos.' : 'No hay propiedades en esta vista'}
           </h3>
         </section>`
@@ -161,11 +161,11 @@ function renderPortalPropertyRow(prop, channels) {
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-mono font-bold text-quorum-gold">${escapeHtml(prop.ID_Propiedad)}</span>
+            <span class="text-xs font-mono font-bold text-maco-gold">${escapeHtml(prop.ID_Propiedad)}</span>
             ${getStatusBadgeHTML(prop.Estatus)}
             <span class="text-xs text-apple-muted">${escapeHtml(prop.Colonia || 'Morelia')}</span>
           </div>
-          <h3 class="text-base font-bold text-quorum-navy truncate mt-1">${escapeHtml(prop.Titulo)}</h3>
+          <h3 class="text-base font-bold text-maco-navy truncate mt-1">${escapeHtml(prop.Titulo)}</h3>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
@@ -176,7 +176,7 @@ function renderPortalPropertyRow(prop, channels) {
                   Retirar todos (${publishedCount})
                 </button>`
               : `<div class="text-right">
-                  <p class="text-xs font-bold text-quorum-navy">${publishedCount} de ${channels.length} canales</p>
+                  <p class="text-xs font-bold text-maco-navy">${publishedCount} de ${channels.length} canales</p>
                   <div class="w-32 h-2 rounded-full bg-slate-100 overflow-hidden mt-1">
                     <div class="h-full rounded-full bg-emerald-500 transition-all" style="width:${pct}%"></div>
                   </div>
@@ -205,7 +205,7 @@ function renderPortalPropertyRow(prop, channels) {
                 : 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : isRet
               ? 'bg-slate-100 border-slate-200 text-slate-500 line-through'
-              : 'bg-white border-slate-200 text-slate-600 hover:border-quorum-navy/40';
+              : 'bg-white border-slate-200 text-slate-600 hover:border-maco-navy/40';
 
             return `
               <div class="rounded-xl border p-2.5 flex flex-col justify-between gap-2 transition ${chipClass}">
@@ -233,7 +233,7 @@ function renderPortalPropertyRow(prop, channels) {
                       data-edit-portal-url="1"
                       data-prop-id="${escapeHtml(prop.ID_Propiedad)}"
                       data-canal="${escapeHtml(ch)}"
-                      class="text-apple-muted hover:text-quorum-navy"
+                      class="text-apple-muted hover:text-maco-navy"
                       title="Agregar o editar URL del anuncio"
                     >
                       URL

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — ESTADO CENTRAL EN MEMORIA (state.js)
+ * MACO INMOBILIARIA — ESTADO CENTRAL EN MEMORIA (state.js)
  * ============================================================================
  */
 
@@ -70,16 +70,16 @@ export function buildDemoBootstrap(role = 'ADMIN') {
     ? {
         UserId: 'USR-001',
         UserEmail: 'charlysansupra@gmail.com',
-        UserName: 'Carlos (Admin Quorum)',
+        UserName: 'Carlos (Admin MACO)',
         UserRole: 'ADMIN',
         isAdmin: true,
-        Telefono_WhatsApp: '524432467109',
+        Telefono_WhatsApp: '524431043278',
         Porcentaje_Comision_Base: 0.5,
         Foto_Perfil_URL: '',
       }
     : {
         UserId: 'USR-002',
-        UserEmail: 'sofia.asesor@quoruminmobiliaria.mx',
+        UserEmail: 'sofia.asesor@macoinmobiliaria.mx',
         UserName: 'Sofía Mendoza',
         UserRole: 'ASESOR',
         isAdmin: false,
@@ -89,9 +89,9 @@ export function buildDemoBootstrap(role = 'ADMIN') {
       };
 
   const advisors = [
-    { UserId: 'USR-001', UserEmail: 'charlysansupra@gmail.com', UserName: 'Carlos (Admin Quorum)', UserRole: 'ADMIN', UserActive: true, Telefono_WhatsApp: '524432467109', Porcentaje_Comision_Base: 0.5 },
-    { UserId: 'USR-002', UserEmail: 'sofia.asesor@quoruminmobiliaria.mx', UserName: 'Sofía Mendoza', UserRole: 'ASESOR', UserActive: true, Telefono_WhatsApp: '524431234567', Porcentaje_Comision_Base: 0.5 },
-    { UserId: 'USR-003', UserEmail: 'diego.asesor@quoruminmobiliaria.mx', UserName: 'Diego Ramírez', UserRole: 'ASESOR', UserActive: true, Telefono_WhatsApp: '524439876543', Porcentaje_Comision_Base: 0.5 },
+    { UserId: 'USR-001', UserEmail: 'charlysansupra@gmail.com', UserName: 'Carlos (Admin MACO)', UserRole: 'ADMIN', UserActive: true, Telefono_WhatsApp: '524431043278', Porcentaje_Comision_Base: 0.5 },
+    { UserId: 'USR-002', UserEmail: 'sofia.asesor@macoinmobiliaria.mx', UserName: 'Sofía Mendoza', UserRole: 'ASESOR', UserActive: true, Telefono_WhatsApp: '524431234567', Porcentaje_Comision_Base: 0.5 },
+    { UserId: 'USR-003', UserEmail: 'diego.asesor@macoinmobiliaria.mx', UserName: 'Diego Ramírez', UserRole: 'ASESOR', UserActive: true, Telefono_WhatsApp: '524439876543', Porcentaje_Comision_Base: 0.5 },
   ];
 
   const properties = [
@@ -127,7 +127,7 @@ export function buildDemoBootstrap(role = 'ADMIN') {
       Fecha_Actualizacion: '2026-12-20 11:30:00',
       _meta: {
         esHistorico: false,
-        asesorCaptadorNombre: 'Carlos (Admin Quorum)',
+        asesorCaptadorNombre: 'Carlos (Admin MACO)',
         fotosCount: 3,
         portalesPublicados: ['Facebook Marketplace', 'Instagram', 'Inmuebles24', 'Página Web', 'Lona Física'],
         portalesFaltantes: ['Vivanuncios', 'Grupos WhatsApp'],
@@ -253,7 +253,7 @@ export function buildDemoBootstrap(role = 'ADMIN') {
       Fecha_Actualizacion: '2026-12-24 10:00:00',
       _meta: {
         esHistorico: false,
-        asesorCaptadorNombre: 'Carlos (Admin Quorum)',
+        asesorCaptadorNombre: 'Carlos (Admin MACO)',
         fotosCount: 1,
         portalesPublicados: ['Inmuebles24', 'Página Web', 'Lona Física'],
         portalesFaltantes: ['Facebook Marketplace', 'Instagram', 'Vivanuncios', 'Grupos WhatsApp'],
@@ -290,7 +290,7 @@ export function buildDemoBootstrap(role = 'ADMIN') {
       Fecha_Actualizacion: '2026-11-15 18:00:00',
       _meta: {
         esHistorico: true,
-        asesorCaptadorNombre: 'Carlos (Admin Quorum)',
+        asesorCaptadorNombre: 'Carlos (Admin MACO)',
         fotosCount: 1,
         portalesPublicados: ['Lona Física'],
         portalesFaltantes: [],
@@ -349,9 +349,9 @@ export function buildDemoBootstrap(role = 'ADMIN') {
   ];
 
   const clients = [
-    { ID_Cliente: 'CLI-0001', Nombre: 'Roberto Aguilar', Telefono: '524433112233', Email: 'roberto.aguilar@correo.com', Estatus_CRM: 'Visita Agendada', Temperatura: 'Caliente', ID_Asesor_Asignado: 'USR-001', Fuente: 'WhatsApp', Operacion_Busca: 'Venta', Tipo_Busca: 'Casa', Presupuesto_Max_MXN: 7000000, Forma_Pago: 'Crédito Bancario', Zona_Interes: 'Altozano', ID_Propiedad_Interes: 'SR-0001', _meta: { asesorNombre: 'Carlos (Admin Quorum)', propiedadInteresTitulo: 'Residencia Contemporánea en Altozano con Vista al Campo' } },
+    { ID_Cliente: 'CLI-0001', Nombre: 'Roberto Aguilar', Telefono: '524433112233', Email: 'roberto.aguilar@correo.com', Estatus_CRM: 'Visita Agendada', Temperatura: 'Caliente', ID_Asesor_Asignado: 'USR-001', Fuente: 'WhatsApp', Operacion_Busca: 'Venta', Tipo_Busca: 'Casa', Presupuesto_Max_MXN: 7000000, Forma_Pago: 'Crédito Bancario', Zona_Interes: 'Altozano', ID_Propiedad_Interes: 'SR-0001', _meta: { asesorNombre: 'Carlos (Admin MACO)', propiedadInteresTitulo: 'Residencia Contemporánea en Altozano con Vista al Campo' } },
     { ID_Cliente: 'CLI-0002', Nombre: 'Mariana Torres', Telefono: '524434556677', Email: 'mariana.t@correo.com', Estatus_CRM: 'Nuevo', Temperatura: 'Tibio', ID_Asesor_Asignado: 'USR-002', Fuente: 'Instagram', Operacion_Busca: 'Renta', Tipo_Busca: 'Departamento', Presupuesto_Max_MXN: 20000, Forma_Pago: 'Contado', Zona_Interes: 'Tres Marías', ID_Propiedad_Interes: 'SR-0005', _meta: { asesorNombre: 'Sofía Mendoza', propiedadInteresTitulo: 'Departamento Ejecutivo en Tres Marías Torre Norte' } },
-    { ID_Cliente: 'CLI-0003', Nombre: 'Ing. Fernando Silva', Telefono: '524437889900', Email: 'fsilva@empresa.mx', Estatus_CRM: 'Cerrado Ganado', Temperatura: 'Caliente', ID_Asesor_Asignado: 'USR-001', Fuente: 'Inmuebles24', Operacion_Busca: 'Venta', Tipo_Busca: 'Casa', Presupuesto_Max_MXN: 4500000, Forma_Pago: 'Crédito Bancario', Zona_Interes: 'Bosques Camelinas', ID_Propiedad_Interes: 'SR-0002', _meta: { asesorNombre: 'Carlos (Admin Quorum)', propiedadInteresTitulo: 'Casa Familiar en Bosques Camelinas' } },
+    { ID_Cliente: 'CLI-0003', Nombre: 'Ing. Fernando Silva', Telefono: '524437889900', Email: 'fsilva@empresa.mx', Estatus_CRM: 'Cerrado Ganado', Temperatura: 'Caliente', ID_Asesor_Asignado: 'USR-001', Fuente: 'Inmuebles24', Operacion_Busca: 'Venta', Tipo_Busca: 'Casa', Presupuesto_Max_MXN: 4500000, Forma_Pago: 'Crédito Bancario', Zona_Interes: 'Bosques Camelinas', ID_Propiedad_Interes: 'SR-0002', _meta: { asesorNombre: 'Carlos (Admin MACO)', propiedadInteresTitulo: 'Casa Familiar en Bosques Camelinas' } },
   ];
 
   const allOps = [
@@ -370,7 +370,7 @@ export function buildDemoBootstrap(role = 'ADMIN') {
       Comision_Asesor_Cierre_MXN: 103750,
       Mi_Comision_MXN: 103750,
       Estatus_Cobro: 'Cobrada',
-      _meta: { propiedadTitulo: 'Casa Familiar en Bosques Camelinas', clienteNombre: 'Ing. Fernando Silva', asesorCierreNombre: 'Carlos (Admin Quorum)' },
+      _meta: { propiedadTitulo: 'Casa Familiar en Bosques Camelinas', clienteNombre: 'Ing. Fernando Silva', asesorCierreNombre: 'Carlos (Admin MACO)' },
     },
     {
       ID_Operacion: 'OP-2026-002',

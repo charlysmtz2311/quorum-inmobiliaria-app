@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — GALERÍA DE FOTOS AGRUPADA POR PROPIEDAD (modules/photos.js)
+ * MACO INMOBILIARIA — GALERÍA DE FOTOS AGRUPADA POR PROPIEDAD (modules/photos.js)
  * ============================================================================
  */
 
@@ -65,11 +65,11 @@ export function renderPhotosView(root, { onDataChanged }) {
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
-                        <span class="text-xs font-mono font-bold text-quorum-gold">${escapeHtml(prop.ID_Propiedad)}</span>
+                        <span class="text-xs font-mono font-bold text-maco-gold">${escapeHtml(prop.ID_Propiedad)}</span>
                         ${getStatusBadgeHTML(prop.Estatus)}
                         <span class="text-xs text-apple-muted">${groupPhotos.length} ${groupPhotos.length === 1 ? 'foto' : 'fotos'}</span>
                       </div>
-                      <h3 class="text-base font-bold text-quorum-navy truncate mt-1">${escapeHtml(prop.Titulo)}</h3>
+                      <h3 class="text-base font-bold text-maco-navy truncate mt-1">${escapeHtml(prop.Titulo)}</h3>
                     </div>
                     <button type="button" class="btn-secondary text-xs py-2 px-3 shrink-0" data-add-photo-for="${escapeHtml(prop.ID_Propiedad)}">
                       <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -89,7 +89,7 @@ export function renderPhotosView(root, { onDataChanged }) {
                             <img src="${escapeHtml(f.Foto_URL)}" alt="${escapeHtml(f.Descripcion || prop.Titulo)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_PROPERTY_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                             ${
                               f.Es_Portada
-                                ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-quorum-gold text-quorum-navy shadow">Portada</span>'
+                                ? '<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-maco-gold text-maco-navy shadow">Portada</span>'
                                 : ''
                             }
                             <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-medium bg-black/60 text-white">${escapeHtml(f.Categoria || 'Foto')}</span>
@@ -103,7 +103,7 @@ export function renderPhotosView(root, { onDataChanged }) {
                                   : '<span class="text-[11px] text-emerald-700 font-medium">Principal</span>'
                               }
                               <div class="flex items-center gap-1">
-                                <button type="button" aria-label="Editar foto" class="p-1.5 rounded-lg text-apple-muted hover:bg-slate-100 hover:text-quorum-navy" data-edit-photo="${escapeHtml(f.ID_Foto)}">
+                                <button type="button" aria-label="Editar foto" class="p-1.5 rounded-lg text-apple-muted hover:bg-slate-100 hover:text-maco-navy" data-edit-photo="${escapeHtml(f.ID_Foto)}">
                                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
                                 <button type="button" aria-label="Eliminar foto" class="p-1.5 rounded-lg text-apple-muted hover:bg-red-50 hover:text-red-600" data-delete-photo="${escapeHtml(f.ID_Foto)}">
@@ -128,7 +128,7 @@ export function renderPhotosView(root, { onDataChanged }) {
         </div>`
           : `
         <section class="apple-card p-12 text-center">
-          <p class="text-sm font-semibold text-quorum-navy">Primero registra una propiedad para subir su galería de fotos.</p>
+          <p class="text-sm font-semibold text-maco-navy">Primero registra una propiedad para subir su galería de fotos.</p>
         </section>`
       }
     </div>
@@ -208,7 +208,7 @@ function openPhotoLightbox(photo) {
   content.innerHTML = `
     <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
       <div class="min-w-0">
-        <h1 id="lightbox-title" class="text-sm font-bold text-quorum-navy truncate">${escapeHtml(prop?.Titulo || photo.ID_Propiedad)}</h1>
+        <h1 id="lightbox-title" class="text-sm font-bold text-maco-navy truncate">${escapeHtml(prop?.Titulo || photo.ID_Propiedad)}</h1>
         <p class="text-xs text-apple-muted truncate">${escapeHtml(photo.Categoria || 'Foto')} · ${escapeHtml(photo.Descripcion || 'Sin descripción')}</p>
       </div>
       <form method="dialog">
@@ -217,7 +217,7 @@ function openPhotoLightbox(photo) {
         </button>
       </form>
     </div>
-    <div class="bg-quorum-navy/95 flex items-center justify-center p-3 sm:p-5 overflow-auto max-h-[78vh]">
+    <div class="bg-maco-navy/95 flex items-center justify-center p-3 sm:p-5 overflow-auto max-h-[78vh]">
       <img src="${escapeHtml(photo.Foto_URL)}" alt="${escapeHtml(photo.Descripcion || 'Vista previa')}" class="max-h-[72vh] w-auto rounded-xl object-contain shadow-2xl">
     </div>
   `;
@@ -235,7 +235,7 @@ function openPhotoFormModal({ photo = null, defaultPropertyId = '' }, onSaved) {
 
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-      <h1 id="photo-form-title" class="text-base font-bold text-quorum-navy">${isEdit ? 'Editar Fotografía' : 'Subir Nueva Fotografía'}</h1>
+      <h1 id="photo-form-title" class="text-base font-bold text-maco-navy">${isEdit ? 'Editar Fotografía' : 'Subir Nueva Fotografía'}</h1>
       <form method="dialog">
         <button type="submit" aria-label="Cerrar" class="p-2 rounded-xl text-apple-muted hover:bg-slate-100">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -243,7 +243,7 @@ function openPhotoFormModal({ photo = null, defaultPropertyId = '' }, onSaved) {
       </form>
     </div>
 
-    <form id="quorum-photo-form" class="p-6 space-y-4 overflow-y-auto">
+    <form id="maco-photo-form" class="p-6 space-y-4 overflow-y-auto">
       <div>
         <label for="ph-prop" class="apple-label">Propiedad *</label>
         <select id="ph-prop" name="ID_Propiedad" required class="apple-input" ${isEdit ? 'disabled' : ''}>
@@ -289,8 +289,8 @@ function openPhotoFormModal({ photo = null, defaultPropertyId = '' }, onSaved) {
       </div>
 
       <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-        <input id="ph-cover" type="checkbox" class="w-4 h-4 accent-quorum-navy" ${photo?.Es_Portada ? 'checked' : ''}>
-        <span class="text-sm font-medium text-quorum-navy">Usar como foto de portada de la propiedad</span>
+        <input id="ph-cover" type="checkbox" class="w-4 h-4 accent-maco-navy" ${photo?.Es_Portada ? 'checked' : ''}>
+        <span class="text-sm font-medium text-maco-navy">Usar como foto de portada de la propiedad</span>
       </label>
 
       <div class="pt-2 flex justify-end gap-2">
@@ -316,7 +316,7 @@ function openPhotoFormModal({ photo = null, defaultPropertyId = '' }, onSaved) {
     }
   });
 
-  content.querySelector('#quorum-photo-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-photo-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = content.querySelector('#ph-btn-submit');
     const propId = isEdit ? photo.ID_Propiedad : content.querySelector('#ph-prop').value;

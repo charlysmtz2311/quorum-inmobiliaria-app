@@ -1,6 +1,6 @@
-# Quorum Inmobiliaria — Plataforma Interna Web
+# MACO Inmobiliaria — Plataforma Interna Web
 
-Aplicación web interna de **Quorum Inmobiliaria Morelia** diseñada con estética minimalista estilo Apple (macOS/iOS), conectada a **Google Sheets** (base de datos maestra de 11 pestañas) mediante **Google Apps Script** (backend API) y alojada en **GitHub Pages**.
+Aplicación web interna de **MACO Inmobiliaria Morelia** diseñada con estética minimalista estilo Apple (macOS/iOS), conectada a **Google Sheets** (base de datos maestra de 11 pestañas) mediante **Google Apps Script** (backend API) y alojada en **GitHub Pages**.
 
 ## Módulos Incluidos
 
@@ -23,7 +23,7 @@ quorum-inmobiliaria-app/
 │   ├── manifest.json       # Soporte PWA (instalar como app en iOS/Android)
 │   ├── assets/
 │   │   ├── css/styles.css
-│   │   └── img/            # Iconos oficiales de Quorum Inmobiliaria
+│   │   └── img/            # Iconos oficiales de MACO Inmobiliaria
 │   └── js/
 │       ├── config.js       # URL de Google Apps Script y Google Client ID
 │       ├── api.js
