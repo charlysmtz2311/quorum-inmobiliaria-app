@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quorum Inmobiliaria — Plataforma Interna</title>
-  <meta name="description" content="Sistema interno de gestión inmobiliaria, mapa interactivo, galería de fotos, CRM y comisiones de Quorum Inmobiliaria Morelia.">
-  <meta name="theme-color" content="#0F223D">
+  <title>MACO Inmobiliaria — Plataforma Interna</title>
+  <meta name="description" content="Sistema interno de gestión inmobiliaria, mapa interactivo, galería de fotos, CRM y comisiones de MACO Inmobiliaria Morelia.">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="application-name" content="MACO Inmobiliaria">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MACO Inmobiliaria">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="assets/img/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/img/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/img/splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
   <link rel="manifest" href="manifest.json">
 
   <!-- Tipografía Inter (combinada con SF Pro en dispositivos Apple) -->
@@ -22,17 +33,19 @@
       theme: {
         extend: {
           colors: {
-            quorum: {
-              navy: '#0F223D',
-              navySoft: '#1B365D',
-              gold: '#C5A059',
-              goldLight: '#FBF7EE',
+            maco: {
+              navy: '#0A1628',
+              navySoft: '#132643',
+              gold: '#E0A92D',
+              goldHover: '#C99522',
+              goldLight: '#FDF6E3',
+              ivory: '#FAF9F6',
             },
             apple: {
-              bg: '#F5F5F7',
+              bg: '#FAF9F6',
               ink: '#1D1D1F',
               muted: '#6E6E73',
-              blue: '#0071E3',
+              blue: '#0A1628',
             },
           },
           fontFamily: {
@@ -56,12 +69,17 @@
   <!-- Google Identity Services (Iniciar sesión con Google) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- Estilos Apple x Quorum -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.2">
+  <!-- Estilos Apple x MACO -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.0">
 </head>
 <body class="bg-apple-bg text-apple-ink min-h-screen antialiased">
 
   <!-- Contenedor de Toasts estilo iOS -->
+  <div id="app-splash" role="status" aria-label="Cargando MACO Inmobiliaria">
+    <img src="assets/img/icon-512.png" alt="MACO Inmobiliaria">
+    <div class="splash-bar"></div>
+  </div>
+
   <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ====================================================================== -->
@@ -69,10 +87,10 @@
   <!-- ====================================================================== -->
   <section id="auth-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md apple-card p-7 sm:p-9">
-      <!-- Marca Quorum Inmobiliaria -->
+      <!-- Marca MACO Inmobiliaria -->
       <div class="flex flex-col items-center text-center mb-7">
-        <img src="assets/img/icon-192.png" alt="Logo Quorum Inmobiliaria" class="w-20 h-20 rounded-[22px] shadow-lg mb-4 object-cover">
-        <h1 class="text-2xl font-bold tracking-tight text-quorum-navy">Quorum Inmobiliaria</h1>
+        <img src="assets/img/icon-192.png" alt="Logo MACO Inmobiliaria" class="w-20 h-20 rounded-[22px] shadow-lg mb-4 object-cover">
+        <h1 class="text-2xl font-bold tracking-tight text-maco-navy">MACO Inmobiliaria</h1>
         <p class="text-sm text-apple-muted mt-1">Plataforma Interna · Morelia, Michoacán</p>
 
         <!-- Estado en vivo del Backend Apps Script -->
@@ -100,12 +118,16 @@
         Acceso exclusivo para asesores autorizados.<br>
         Solo los correos registrados y activos en <strong>Asesores</strong> pueden ingresar.
       </p>
+      <p class="text-xs text-center text-apple-muted mt-3">
+        <span class="font-semibold text-maco-navy">@macoinmobiliaria</span> ·
+        <a href="https://wa.me/524431043278" target="_blank" rel="noopener" class="font-semibold text-maco-navy underline decoration-maco-gold underline-offset-2">WhatsApp 443 104 3278</a>
+      </p>
 
       <!-- Configuración rápida de Google Client ID -->
       <details id="client-id-config-panel" class="mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-3.5 text-xs">
-        <summary class="cursor-pointer font-semibold text-quorum-navy flex items-center justify-between select-none">
+        <summary class="cursor-pointer font-semibold text-maco-navy flex items-center justify-between select-none">
           <span class="inline-flex items-center gap-1.5">
-            <i data-lucide="key-round" class="w-3.5 h-3.5 text-quorum-gold"></i>
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-maco-gold"></i>
             Configurar Google Client ID
           </span>
           <i data-lucide="chevron-down" class="w-4 h-4 text-apple-muted"></i>
@@ -128,7 +150,7 @@
         </p>
         <div class="grid grid-cols-2 gap-2">
           <button id="btn-demo-admin" type="button" class="btn-secondary text-xs py-2.5">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-quorum-gold"></i>
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-maco-gold"></i>
             Demo Admin
           </button>
           <button id="btn-demo-asesor" type="button" class="btn-secondary text-xs py-2.5">
@@ -150,9 +172,9 @@
       <div>
         <!-- Cabecera de Marca -->
         <div class="flex items-center gap-3 px-2 py-2 mb-5">
-          <img src="assets/img/icon-192.png" alt="Quorum" class="w-10 h-10 rounded-xl shrink-0 shadow-sm object-cover">
+          <img src="assets/img/icon-192.png" alt="MACO" class="w-10 h-10 rounded-xl shrink-0 shadow-sm object-cover">
           <div class="min-w-0">
-            <p class="font-bold text-sm text-quorum-navy truncate leading-tight">Quorum</p>
+            <p class="font-bold text-sm text-maco-navy truncate leading-tight">MACO</p>
             <p class="text-[11px] text-apple-muted truncate">Inmobiliaria Morelia</p>
           </div>
         </div>
@@ -179,7 +201,7 @@
               <button type="button" class="nav-item" data-route="properties">
                 <i data-lucide="building-2" class="w-4 h-4"></i>
                 <span>Propiedades</span>
-                <span id="badge-active-props" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-quorum-navy font-semibold">0</span>
+                <span id="badge-active-props" class="ml-auto text-[11px] px-2 py-0.5 rounded-full bg-slate-200/70 text-maco-navy font-semibold">0</span>
               </button>
               <button type="button" class="nav-item" data-route="map">
                 <i data-lucide="map-pin" class="w-4 h-4"></i>
@@ -229,11 +251,11 @@
           Modo Vista Previa Demo
         </div>
         <div class="flex items-center gap-3 px-2 py-1.5">
-          <div id="user-avatar" class="w-9 h-9 rounded-full bg-quorum-navy text-white text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden">
-            Q
+          <div id="user-avatar" class="w-9 h-9 rounded-full bg-maco-navy text-white text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden">
+            M
           </div>
           <div class="min-w-0 flex-1">
-            <p id="user-name" class="text-xs font-semibold text-quorum-navy truncate">Usuario</p>
+            <p id="user-name" class="text-xs font-semibold text-maco-navy truncate">Usuario</p>
             <p id="user-role-badge" class="text-[11px] text-apple-muted truncate">ASESOR</p>
           </div>
           <button id="btn-logout" type="button" title="Cerrar sesión" aria-label="Cerrar sesión" class="p-2 rounded-xl text-apple-muted hover:text-red-600 hover:bg-red-50 transition">
@@ -249,10 +271,10 @@
       <header class="sticky top-0 z-20 apple-glass border-b border-slate-200/70 px-4 sm:px-6 lg:px-8 py-3.5">
         <div class="max-w-7xl mx-auto flex items-center gap-3 justify-between">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="assets/img/icon-192.png" alt="Quorum" class="lg:hidden w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm">
+            <img src="assets/img/icon-192.png" alt="MACO" class="lg:hidden w-8 h-8 rounded-lg shrink-0 object-cover shadow-sm">
             <div class="min-w-0">
-              <h1 id="topbar-title" class="text-lg sm:text-xl font-bold tracking-tight text-quorum-navy truncate">Menú Principal</h1>
-              <p id="topbar-subtitle" class="text-xs text-apple-muted hidden sm:block truncate">Quorum Inmobiliaria · Morelia</p>
+              <h1 id="topbar-title" class="text-lg sm:text-xl font-bold tracking-tight text-maco-navy truncate">Menú Principal</h1>
+              <p id="topbar-subtitle" class="text-xs text-apple-muted hidden sm:block truncate">MACO Inmobiliaria · Morelia</p>
             </div>
           </div>
 
@@ -366,6 +388,6 @@
   </dialog>
 
   <!-- Entry Point ES Module -->
-  <script type="module" src="js/app.js?v=2.2"></script>
+  <script type="module" src="js/app.js?v=3.0"></script>
 </body>
 </html>

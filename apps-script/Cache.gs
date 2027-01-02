@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — MOTOR DE DATOS, CACHÉ Y LOCKS (Cache.gs)
+ * MACO INMOBILIARIA — MOTOR DE DATOS, CACHÉ Y LOCKS (Cache.gs)
  * ============================================================================
  * Incluye caché chunked (soporta >100KB), LockService contra concurrencia
  * y operaciones CRUD seguras mapeadas por encabezado exacto.

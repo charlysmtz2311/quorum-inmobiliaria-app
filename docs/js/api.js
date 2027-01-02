@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CLIENTE HTTP PARA GOOGLE APPS SCRIPT (api.js)
+ * MACO INMOBILIARIA — CLIENTE HTTP PARA GOOGLE APPS SCRIPT (api.js)
  * ============================================================================
  * Envía peticiones POST con Content-Type: text/plain;charset=utf-8 para evitar
  * preflight CORS OPTIONS en Google Apps Script Web Apps.
@@ -28,7 +28,7 @@ export async function apiPost(action, payload = {}, overrideToken = null) {
     return demoMutate(action, payload);
   }
 
-  const idToken = overrideToken || appState.idToken || sessionStorage.getItem('quorum_id_token') || '';
+  const idToken = overrideToken || appState.idToken || sessionStorage.getItem('maco_id_token') || '';
   const body = JSON.stringify({
     action,
     idToken,
@@ -50,7 +50,7 @@ export async function apiPost(action, payload = {}, overrideToken = null) {
 
   const json = await res.json();
   if (!json || json.ok !== true) {
-    const err = new Error(json?.error?.message || 'Ocurrió un error al comunicarse con Quorum API.');
+    const err = new Error(json?.error?.message || 'Ocurrió un error al comunicarse con MACO API.');
     err.code = json?.error?.code || 'API_ERROR';
     err.details = json?.error?.details || null;
     throw err;

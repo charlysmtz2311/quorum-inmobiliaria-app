@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — AUTENTICACIÓN GOOGLE SIGN-IN Y LISTA BLANCA (auth.js)
+ * MACO INMOBILIARIA — AUTENTICACIÓN GOOGLE SIGN-IN Y LISTA BLANCA (auth.js)
  * ============================================================================
  */
 
@@ -20,7 +20,7 @@ export function initAuth(onAuthenticated) {
   setupLogoutButtons();
 
   // Intentar reanudar sesión de Google guardada en sessionStorage
-  const savedToken = sessionStorage.getItem('quorum_id_token');
+  const savedToken = sessionStorage.getItem('maco_id_token');
   if (savedToken) {
     authenticateWithGoogleToken(savedToken, true);
   } else {
@@ -35,7 +35,7 @@ async function checkBackendHealth() {
     const res = await pingApi();
     if (res?.ok) {
       badge.className = 'mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80';
-      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> API Quorum en línea (v${res.data?.version || '2.0'})`;
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> API MACO en línea (v${res.data?.version || '2.0'})`;
       return;
     }
     throw new Error('Respuesta inesperada');
@@ -70,7 +70,7 @@ function setupDemoButtons() {
 
 function setupLogoutButtons() {
   const handleLogout = () => {
-    sessionStorage.removeItem('quorum_id_token');
+    sessionStorage.removeItem('maco_id_token');
     appState.idToken = null;
     appState.user = null;
     appState.demoMode = false;
@@ -138,9 +138,9 @@ async function authenticateWithGoogleToken(idToken, silentRestore = false) {
   const btnContainer = document.getElementById('google-signin-btn');
   if (btnContainer) {
     btnContainer.innerHTML = `
-      <div class="inline-flex items-center gap-2.5 text-sm font-medium text-quorum-navy py-2">
-        <span class="w-4 h-4 border-2 border-quorum-navy border-t-transparent rounded-full animate-spin"></span>
-        Validando acceso autorizado en Quorum...
+      <div class="inline-flex items-center gap-2.5 text-sm font-medium text-maco-navy py-2">
+        <span class="w-4 h-4 border-2 border-maco-navy border-t-transparent rounded-full animate-spin"></span>
+        Validando acceso autorizado en MACO...
       </div>`;
   }
 
@@ -149,7 +149,7 @@ async function authenticateWithGoogleToken(idToken, silentRestore = false) {
     appState.idToken = idToken;
 
     const bootstrapData = await apiPost('bootstrap', {}, idToken);
-    sessionStorage.setItem('quorum_id_token', idToken);
+    sessionStorage.setItem('maco_id_token', idToken);
     hydrateBootstrap(bootstrapData);
 
     enterAuthenticatedShell();
@@ -157,7 +157,7 @@ async function authenticateWithGoogleToken(idToken, silentRestore = false) {
       showToast(`Bienvenido, ${appState.user.UserName}`);
     }
   } catch (err) {
-    sessionStorage.removeItem('quorum_id_token');
+    sessionStorage.removeItem('maco_id_token');
     appState.idToken = null;
     appState.user = null;
     renderGoogleSignInButton();

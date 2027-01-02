@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CIERRE DE OPERACIÓN, COMISIONES Y VÍNCULO CRM
+ * MACO INMOBILIARIA — CIERRE DE OPERACIÓN, COMISIONES Y VÍNCULO CRM
  * (modules/closing.js)
  * ============================================================================
  */
@@ -38,8 +38,8 @@ export function openClosingModal(prop, { onClosed } = {}) {
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
       <div class="min-w-0">
-        <span class="text-xs font-mono font-bold text-quorum-gold">${escapeHtml(prop.ID_Propiedad)} · Cierre de Operación</span>
-        <h1 id="closing-dialog-title" class="text-lg font-bold text-quorum-navy truncate">${escapeHtml(prop.Titulo)}</h1>
+        <span class="text-xs font-mono font-bold text-maco-gold">${escapeHtml(prop.ID_Propiedad)} · Cierre de Operación</span>
+        <h1 id="closing-dialog-title" class="text-lg font-bold text-maco-navy truncate">${escapeHtml(prop.Titulo)}</h1>
       </div>
       <form method="dialog">
         <button type="submit" aria-label="Cerrar" class="p-2 rounded-xl text-apple-muted hover:bg-slate-100">
@@ -48,12 +48,12 @@ export function openClosingModal(prop, { onClosed } = {}) {
       </form>
     </div>
 
-    <form id="quorum-closing-form" class="p-6 overflow-y-auto space-y-5">
+    <form id="maco-closing-form" class="p-6 overflow-y-auto space-y-5">
       <!-- 1. Tipo de Cierre y Cliente CRM -->
       <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-quorum-navy">1. Operación y Cliente del CRM</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-maco-navy">1. Operación y Cliente del CRM</p>
             <p class="text-[11px] text-apple-muted">Vincula históricamente al comprador o inquilino desde tu base CRM.</p>
           </div>
           <div class="segmented-control" role="group" aria-label="Tipo de cierre">
@@ -115,7 +115,7 @@ export function openClosingModal(prop, { onClosed } = {}) {
 
       <!-- 2. Precio Final y Cálculo Automático de Comisiones -->
       <div class="p-4 rounded-2xl border border-slate-200/80 space-y-4">
-        <p class="text-xs font-bold uppercase tracking-wider text-quorum-navy">2. Precio Final y Cálculo de Comisiones</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-maco-navy">2. Precio Final y Cálculo de Comisiones</p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
@@ -138,7 +138,7 @@ export function openClosingModal(prop, { onClosed } = {}) {
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 ${!user.isAdmin ? 'hidden' : ''}">
           <div>
-            <label for="cl-pct-inmob" class="apple-label">% Quorum Inmobiliaria</label>
+            <label for="cl-pct-inmob" class="apple-label">% MACO Inmobiliaria</label>
             <input id="cl-pct-inmob" name="Pct_Inmobiliaria" type="number" min="0" max="100" step="1" class="apple-input" value="${inmobBaseSplit}">
           </div>
           <div>
@@ -155,13 +155,13 @@ export function openClosingModal(prop, { onClosed } = {}) {
         <div class="grid grid-cols-1 sm:grid-cols-${user.isAdmin ? '3' : '2'} gap-3 pt-1">
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Comisión Total</p>
-            <p id="cl-preview-total" class="text-lg font-bold text-quorum-navy mt-0.5">$0</p>
+            <p id="cl-preview-total" class="text-lg font-bold text-maco-navy mt-0.5">$0</p>
           </div>
           ${
             user.isAdmin
               ? `
-            <div class="p-3.5 rounded-2xl bg-quorum-navy text-white">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-quorum-gold">Comisión Quorum</p>
+            <div class="p-3.5 rounded-2xl bg-maco-navy text-white">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-maco-gold">Comisión MACO</p>
               <p id="cl-preview-inmob" class="text-lg font-bold text-white mt-0.5">$0</p>
             </div>`
               : ''
@@ -232,7 +232,7 @@ export function openClosingModal(prop, { onClosed } = {}) {
       <div id="cl-footer-actions" class="pt-2 flex items-center justify-end gap-2.5">
         <button id="cl-cancel" type="button" class="btn-secondary text-sm">Cancelar</button>
         <button id="cl-submit" type="submit" class="btn-primary text-sm px-5">
-          <i data-lucide="award" class="w-4 h-4 text-quorum-gold"></i>
+          <i data-lucide="award" class="w-4 h-4 text-maco-gold"></i>
           Confirmar Cierre
         </button>
       </div>
@@ -300,7 +300,7 @@ export function openClosingModal(prop, { onClosed } = {}) {
   content.querySelector('#cl-cancel')?.addEventListener('click', () => dialog.close());
   content.querySelector('#cl-btn-finish')?.addEventListener('click', () => dialog.close());
 
-  content.querySelector('#quorum-closing-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-closing-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const btn = content.querySelector('#cl-submit');
@@ -366,7 +366,7 @@ export function openClosingModal(prop, { onClosed } = {}) {
     } catch (err) {
       showToast(err.message || 'No se pudo registrar el cierre.', 'error');
       btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="award" class="w-4 h-4 text-quorum-gold"></i> Reintentar Cierre';
+      btn.innerHTML = '<i data-lucide="award" class="w-4 h-4 text-maco-gold"></i> Reintentar Cierre';
       refreshIcons(btn);
     }
   });

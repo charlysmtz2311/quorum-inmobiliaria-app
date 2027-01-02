@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — MAPA INTERACTIVO MORELIA Y SATÉLITE (modules/map.js)
+ * MACO INMOBILIARIA — MAPA INTERACTIVO MORELIA Y SATÉLITE (modules/map.js)
  * ============================================================================
  */
 
@@ -79,7 +79,7 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
         </div>
 
         <div class="flex items-center justify-between lg:justify-end gap-3">
-          <span id="map-pins-counter" class="text-xs font-semibold text-quorum-navy bg-slate-100 px-3 py-1.5 rounded-full">0 ubicaciones</span>
+          <span id="map-pins-counter" class="text-xs font-semibold text-maco-navy bg-slate-100 px-3 py-1.5 rounded-full">0 ubicaciones</span>
           <button id="map-btn-recenter" type="button" class="btn-secondary py-1.5 px-3 text-xs">
             <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
             Centrar Morelia
@@ -89,12 +89,12 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
 
       <!-- Contenedor del Mapa Leaflet -->
       <section class="apple-card overflow-hidden relative">
-        <div id="quorum-leaflet-map" class="w-full h-[calc(100vh-230px)] min-h-[500px] bg-slate-100"></div>
+        <div id="maco-leaflet-map" class="w-full h-[calc(100vh-230px)] min-h-[500px] bg-slate-100"></div>
 
         <!-- Leyenda discreta -->
-        <div class="absolute bottom-4 left-4 z-[400] apple-glass px-3.5 py-2 rounded-2xl border border-slate-200/80 shadow-md flex items-center gap-3 text-[11px] font-medium text-quorum-navy">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-quorum-navy"></span>Disponible</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-quorum-gold"></span>Apartada</span>
+        <div class="absolute bottom-4 left-4 z-[400] apple-glass px-3.5 py-2 rounded-2xl border border-slate-200/80 shadow-md flex items-center gap-3 text-[11px] font-medium text-maco-navy">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-maco-navy"></span>Disponible</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-maco-gold"></span>Apartada</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>Histórico</span>
         </div>
       </section>
@@ -102,12 +102,12 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
   `;
 
   if (!window.L) {
-    root.querySelector('#quorum-leaflet-map').innerHTML =
+    root.querySelector('#maco-leaflet-map').innerHTML =
       '<div class="p-8 text-center text-sm text-apple-muted">No se pudo cargar Leaflet.js. Verifica tu conexión a internet.</div>';
     return;
   }
 
-  mapInstance = window.L.map('quorum-leaflet-map', {
+  mapInstance = window.L.map('maco-leaflet-map', {
     center: APP_CONFIG.MAP_CENTER,
     zoom: APP_CONFIG.MAP_DEFAULT_ZOOM,
     zoomControl: true,
@@ -182,15 +182,15 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
 
       const bgColor =
         prop.Estatus === 'Disponible'
-          ? '#0F223D'
+          ? '#0A1628'
           : prop.Estatus === 'Apartada'
-          ? '#C5A059'
+          ? '#E0A92D'
           : '#64748B';
       const letter = String(prop.Tipo || 'P')[0].toUpperCase();
 
       const icon = window.L.divIcon({
-        className: 'quorum-marker-wrapper',
-        html: `<div class="quorum-pin" style="background:${bgColor}"><span>${escapeHtml(letter)}</span></div>`,
+        className: 'maco-marker-wrapper',
+        html: `<div class="maco-pin" style="background:${bgColor}"><span>${escapeHtml(letter)}</span></div>`,
         iconSize: [36, 36],
         iconAnchor: [18, 36],
         popupAnchor: [0, -34],
@@ -208,7 +208,7 @@ export function renderMapView(root, { focusPropertyId = null, onOpenDetail } = {
             <div class="absolute top-2 left-2">${getStatusBadgeHTML(prop.Estatus)}</div>
           </div>
           <div class="p-3.5 space-y-2">
-            <p class="text-sm font-bold text-quorum-navy leading-tight">${formatMXN(prop.Precio_MXN)}</p>
+            <p class="text-sm font-bold text-maco-navy leading-tight">${formatMXN(prop.Precio_MXN)}</p>
             <p class="text-xs font-semibold text-apple-ink line-clamp-2">${escapeHtml(prop.Titulo)}</p>
             <p class="text-[11px] text-apple-muted">${escapeHtml(prop.Colonia || 'Morelia')} · ${escapeHtml(prop.Tipo)}</p>
             <div class="flex items-center gap-1.5 pt-1.5">

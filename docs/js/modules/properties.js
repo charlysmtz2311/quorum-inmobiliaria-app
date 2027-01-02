@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CATÁLOGO DE PROPIEDADES, HISTÓRICO Y CRUD EN 3 PASOS
+ * MACO INMOBILIARIA — CATÁLOGO DE PROPIEDADES, HISTÓRICO Y CRUD EN 3 PASOS
  * (modules/properties.js)
  * ============================================================================
  */
@@ -111,10 +111,10 @@ export function renderPropertiesView(root, { scope = 'activo', onDataChanged, na
         </section>`
           : `
         <section class="apple-card p-12 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-quorum-navy flex items-center justify-center mx-auto mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-maco-navy flex items-center justify-center mx-auto mb-4">
             <i data-lucide="${isHistory ? 'archive' : 'building-2'}" class="w-7 h-7"></i>
           </div>
-          <h3 class="text-base font-bold text-quorum-navy">
+          <h3 class="text-base font-bold text-maco-navy">
             ${isHistory ? 'Sin propiedades en el histórico con estos filtros' : 'No encontramos propiedades disponibles'}
           </h3>
           <p class="text-sm text-apple-muted mt-1 max-w-md mx-auto">
@@ -212,16 +212,16 @@ function renderPropertyCard(prop, isHistory) {
         >
         <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
           ${getStatusBadgeHTML(prop.Estatus)}
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 text-quorum-navy backdrop-blur-md shadow-sm">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/90 text-maco-navy backdrop-blur-md shadow-sm">
             ${escapeHtml(prop.Operacion)}
           </span>
           ${
             prop.Es_Exclusiva
-              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-quorum-gold text-quorum-navy shadow-sm">Exclusiva</span>'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-maco-gold text-maco-navy shadow-sm">Exclusiva</span>'
               : ''
           }
         </div>
-        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-quorum-navy/85 text-white backdrop-blur-sm">
+        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-maco-navy/85 text-white backdrop-blur-sm">
           ${escapeHtml(prop.ID_Propiedad)}
         </span>
         <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-black/55 text-white backdrop-blur-sm inline-flex items-center gap-1">
@@ -234,7 +234,7 @@ function renderPropertyCard(prop, isHistory) {
       <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
         <div>
           <div class="flex items-start justify-between gap-2">
-            <p class="text-xl font-bold tracking-tight text-quorum-navy">
+            <p class="text-xl font-bold tracking-tight text-maco-navy">
               ${formatMXN(prop.Precio_MXN)}${prop.Operacion === 'Renta' ? '<span class="text-xs font-medium text-apple-muted"> /mes</span>' : ''}
             </p>
             <span class="text-xs font-medium text-apple-muted">${escapeHtml(prop.Tipo)}</span>
@@ -245,7 +245,7 @@ function renderPropertyCard(prop, isHistory) {
           </h3>
 
           <p class="text-xs text-apple-muted mt-1.5 flex items-center gap-1">
-            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-quorum-gold shrink-0"></i>
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-maco-gold shrink-0"></i>
             <span class="truncate">${escapeHtml(prop.Colonia || 'Zona por definir')}, ${escapeHtml(prop.Municipio || 'Morelia')}</span>
           </p>
 
@@ -271,11 +271,11 @@ function renderPropertyCard(prop, isHistory) {
             <div class="flex items-center justify-between text-[11px] text-apple-muted">
               <span class="inline-flex items-center gap-1">
                 <i data-lucide="share-2" class="w-3 h-3 text-apple-blue"></i>
-                Portales: <strong class="text-quorum-navy">${pubCount}/${totalPortals}</strong>
+                Portales: <strong class="text-maco-navy">${pubCount}/${totalPortals}</strong>
               </span>
               <span class="inline-flex items-center gap-1">
                 <i data-lucide="shield-check" class="w-3 h-3 text-emerald-600"></i>
-                Legal: <strong class="text-quorum-navy">${legalPct}%</strong>
+                Legal: <strong class="text-maco-navy">${legalPct}%</strong>
               </span>
             </div>`
           }
@@ -322,11 +322,11 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0 bg-white">
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-mono font-bold text-quorum-gold">${escapeHtml(prop.ID_Propiedad)}</span>
+          <span class="text-xs font-mono font-bold text-maco-gold">${escapeHtml(prop.ID_Propiedad)}</span>
           ${getStatusBadgeHTML(prop.Estatus)}
           <span class="text-xs text-apple-muted">${escapeHtml(prop.Operacion)} · ${escapeHtml(prop.Tipo)}</span>
         </div>
-        <h1 id="detail-dialog-title" class="text-lg font-bold text-quorum-navy truncate mt-0.5">${escapeHtml(prop.Titulo)}</h1>
+        <h1 id="detail-dialog-title" class="text-lg font-bold text-maco-navy truncate mt-0.5">${escapeHtml(prop.Titulo)}</h1>
       </div>
       <form method="dialog">
         <button type="submit" aria-label="Cerrar ficha" class="p-2 rounded-xl text-apple-muted hover:bg-slate-100 transition">
@@ -344,9 +344,9 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
         <div class="md:col-span-2 flex flex-col justify-between gap-4">
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2.5">
             <p class="text-xs uppercase tracking-wider font-semibold text-apple-muted">Precio Oficial</p>
-            <p class="text-2xl font-bold text-quorum-navy">${formatMXN(prop.Precio_MXN)}${prop.Operacion === 'Renta' ? ' <span class="text-xs font-normal text-apple-muted">/mes</span>' : ''}</p>
+            <p class="text-2xl font-bold text-maco-navy">${formatMXN(prop.Precio_MXN)}${prop.Operacion === 'Renta' ? ' <span class="text-xs font-normal text-apple-muted">/mes</span>' : ''}</p>
             <p class="text-xs text-slate-600 flex items-center gap-1.5">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-quorum-gold"></i>
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-maco-gold"></i>
               ${escapeHtml(prop.Colonia || '—')}, ${escapeHtml(prop.Municipio || 'Morelia')}
             </p>
             ${
@@ -396,7 +396,7 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
           ${propPhotos
             .map(
               (f) => `
-            <button type="button" data-thumb-url="${escapeHtml(f.Foto_URL)}" class="w-20 h-14 rounded-xl overflow-hidden border-2 border-transparent hover:border-quorum-gold shrink-0 transition">
+            <button type="button" data-thumb-url="${escapeHtml(f.Foto_URL)}" class="w-20 h-14 rounded-xl overflow-hidden border-2 border-transparent hover:border-maco-gold shrink-0 transition">
               <img src="${escapeHtml(f.Foto_URL)}" alt="${escapeHtml(f.Descripcion || 'Foto')}" class="w-full h-full object-cover">
             </button>`
             )
@@ -418,7 +418,7 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
             (s) => `
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-center">
             <p class="text-[11px] text-apple-muted">${s.label}</p>
-            <p class="text-sm font-bold text-quorum-navy mt-0.5">${escapeHtml(String(s.val))}</p>
+            <p class="text-sm font-bold text-maco-navy mt-0.5">${escapeHtml(String(s.val))}</p>
           </div>`
           )
           .join('')}
@@ -453,7 +453,7 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
               .join('')}
           </div>
           <div class="pt-2 border-t border-slate-100 text-xs text-apple-muted flex items-center justify-between">
-            <span>Captador: <strong class="text-quorum-navy">${escapeHtml(prop._meta?.asesorCaptadorNombre || '—')}</strong></span>
+            <span>Captador: <strong class="text-maco-navy">${escapeHtml(prop._meta?.asesorCaptadorNombre || '—')}</strong></span>
             <span>Alta: ${escapeHtml(formatDateES(prop.Fecha_Alta))}</span>
           </div>
         </div>
@@ -462,7 +462,7 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
       <!-- Cambio rápido de estatus y Cierre de Operación -->
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <p class="text-xs font-semibold text-quorum-navy">Estatus y Cierre de Operación</p>
+          <p class="text-xs font-semibold text-maco-navy">Estatus y Cierre de Operación</p>
           <p class="text-[11px] text-apple-muted">Al marcar Vendida o Rentada se vincula al cliente del CRM y se calculan comisiones.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -471,14 +471,14 @@ export function openPropertyDetailModal(prop, { onDataChanged, navigate }) {
               (st) => `
             <button type="button" data-quick-status="${st}" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
               prop.Estatus === st
-                ? 'bg-quorum-navy text-white border-quorum-navy'
-                : 'bg-white text-quorum-navy border-slate-200 hover:border-quorum-navy'
+                ? 'bg-maco-navy text-white border-maco-navy'
+                : 'bg-white text-maco-navy border-slate-200 hover:border-maco-navy'
             }">${st}</button>`
             )
             .join('')}
           ${
             !isHistoric
-              ? `<button id="detail-btn-close-op" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-quorum-gold text-quorum-navy hover:brightness-95 transition inline-flex items-center gap-1.5 shadow-sm">
+              ? `<button id="detail-btn-close-op" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-maco-gold text-maco-navy hover:brightness-95 transition inline-flex items-center gap-1.5 shadow-sm">
                   <i data-lucide="award" class="w-3.5 h-3.5"></i>
                   Registrar Cierre
                 </button>`
@@ -587,7 +587,7 @@ export function openPropertyFormModal(existingProp, onSaved) {
   container.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
       <div>
-        <h1 id="prop-form-title" class="text-lg font-bold text-quorum-navy">
+        <h1 id="prop-form-title" class="text-lg font-bold text-maco-navy">
           ${isEdit ? `Editar Propiedad · ${escapeHtml(p.ID_Propiedad)}` : 'Registrar Nueva Propiedad'}
         </h1>
         <p id="prop-step-subtitle" class="text-xs text-apple-muted mt-0.5">Paso 1 de 3 · Datos principales</p>
@@ -615,7 +615,7 @@ export function openPropertyFormModal(existingProp, onSaved) {
         .join('')}
     </div>
 
-    <form id="quorum-property-form" class="flex-1 overflow-y-auto p-6 space-y-5" novalidate>
+    <form id="maco-property-form" class="flex-1 overflow-y-auto p-6 space-y-5" novalidate>
       <!-- PASO 1 -->
       <div data-step-panel="1" class="space-y-4">
         <div>
@@ -656,8 +656,8 @@ export function openPropertyFormModal(existingProp, onSaved) {
           </div>
           <div class="flex items-end">
             <label class="flex items-center gap-2.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
-              <input id="pf-exclusiva" name="Es_Exclusiva" type="checkbox" class="w-4 h-4 accent-quorum-navy" ${p.Es_Exclusiva ? 'checked' : ''}>
-              <span class="text-sm font-medium text-quorum-navy">Propiedad en Exclusiva</span>
+              <input id="pf-exclusiva" name="Es_Exclusiva" type="checkbox" class="w-4 h-4 accent-maco-navy" ${p.Es_Exclusiva ? 'checked' : ''}>
+              <span class="text-sm font-medium text-maco-navy">Propiedad en Exclusiva</span>
             </label>
           </div>
         </div>
@@ -795,7 +795,7 @@ export function openPropertyFormModal(existingProp, onSaved) {
       const n = Number(pill.dataset.gotoStep);
       pill.className = `step-pill py-2 px-3 rounded-xl text-xs font-semibold text-center transition ${
         n === step
-          ? 'bg-quorum-navy text-white shadow-sm'
+          ? 'bg-maco-navy text-white shadow-sm'
           : n < step
           ? 'bg-emerald-50 text-emerald-700'
           : 'bg-white text-apple-muted border border-slate-200'
@@ -844,7 +844,7 @@ export function openPropertyFormModal(existingProp, onSaved) {
   // Guardar propiedad
   const submitBtn = container.querySelector('#pf-btn-submit');
   submitBtn.addEventListener('click', async () => {
-    const form = container.querySelector('#quorum-property-form');
+    const form = container.querySelector('#maco-property-form');
     const fd = new FormData(form);
     const rawPct = Number(fd.get('Comision_Pactada_Pct') || 5);
 

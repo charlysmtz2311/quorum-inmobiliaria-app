@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — MENÚ PRINCIPAL (modules/home.js)
+ * MACO INMOBILIARIA — MENÚ PRINCIPAL (modules/home.js)
  * ============================================================================
  */
 
@@ -30,7 +30,7 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
       desc: 'Catálogo activo en venta y renta, fichas técnicas y alta guiada.',
       count: `${activeProps.length} activas`,
       icon: 'building-2',
-      accent: 'bg-quorum-navy text-quorum-gold',
+      accent: 'bg-maco-navy text-maco-gold',
     },
     {
       route: 'map',
@@ -46,7 +46,7 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
       desc: 'Galería organizada por inmueble, portada y carga directa a Drive.',
       count: `${appState.photos.length} fotos`,
       icon: 'images',
-      accent: 'bg-quorum-gold text-quorum-navy',
+      accent: 'bg-maco-gold text-maco-navy',
     },
     {
       route: 'clients',
@@ -63,7 +63,7 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
       route: 'dashboard',
       title: 'Dashboard y Comisiones',
       desc: user?.isAdmin
-        ? 'Métricas globales, operaciones por asesor y comisiones Quorum.'
+        ? 'Métricas globales, operaciones por asesor y comisiones MACO.'
         : 'Tu resumen personal de cierres y comisiones ganadas.',
       icon: 'bar-chart-3',
     },
@@ -86,12 +86,12 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
       <!-- Encabezado de Bienvenida estilo Apple -->
       <section class="apple-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-quorum-gold capitalize">${escapeHtml(todayText)}</p>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-quorum-navy mt-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-maco-gold capitalize">${escapeHtml(todayText)}</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-maco-navy mt-1">
             Hola, ${escapeHtml(firstName)}
           </h2>
           <p class="text-sm text-apple-muted mt-1.5 max-w-xl">
-            Panel operativo de <strong>Quorum Inmobiliaria</strong>. Selecciona un módulo para consultar propiedades, ubicar en el mapa o dar seguimiento a tus operaciones.
+            Panel operativo de <strong>MACO Inmobiliaria</strong>. Selecciona un módulo para consultar propiedades, ubicar en el mapa o dar seguimiento a tus operaciones.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -121,7 +121,7 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
                 ${retiroAlertas.length} ${retiroAlertas.length === 1 ? 'propiedad cerrada aún tiene anuncios o lona activos' : 'propiedades cerradas aún tienen anuncios o lonas activos'}
               </p>
               <p class="text-xs text-amber-800 mt-0.5">
-                Recuerda dar de baja las publicaciones de propiedades vendidas o rentadas para cumplir las reglas de Quorum.
+                Recuerda dar de baja las publicaciones de propiedades vendidas o rentadas para cumplir las reglas de MACO.
               </p>
             </div>
           </div>
@@ -146,14 +146,14 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
                 <div class="w-12 h-12 rounded-2xl ${m.accent} flex items-center justify-center shadow-sm">
                   <i data-lucide="${m.icon}" class="w-6 h-6"></i>
                 </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-quorum-navy">
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-maco-navy">
                   ${escapeHtml(m.count)}
                 </span>
               </div>
               <div class="mt-4">
                 <div class="flex items-center justify-between">
-                  <h4 class="text-base font-bold text-quorum-navy">${escapeHtml(m.title)}</h4>
-                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-apple-muted group-hover:text-quorum-navy transition"></i>
+                  <h4 class="text-base font-bold text-maco-navy">${escapeHtml(m.title)}</h4>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4 text-apple-muted group-hover:text-maco-navy transition"></i>
                 </div>
                 <p class="text-xs text-apple-muted mt-1 leading-relaxed">${escapeHtml(m.desc)}</p>
               </div>
@@ -171,18 +171,18 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
             <div class="mt-4 space-y-3.5">
               <div class="flex items-center justify-between">
                 <span class="text-sm text-apple-muted">Operaciones cerradas</span>
-                <span class="text-lg font-bold text-quorum-navy">${resumen.operacionesCerradas ?? 0}</span>
+                <span class="text-lg font-bold text-maco-navy">${resumen.operacionesCerradas ?? 0}</span>
               </div>
               <div class="flex items-center justify-between">
                 <span class="text-sm text-apple-muted">${user?.isAdmin ? 'Comisión Total' : 'Mi Comisión Acumulada'}</span>
-                <span class="text-lg font-bold text-quorum-navy">${formatMXN(user?.isAdmin ? resumen.totalComisionesMXN : resumen.miComisionTotalMXN)}</span>
+                <span class="text-lg font-bold text-maco-navy">${formatMXN(user?.isAdmin ? resumen.totalComisionesMXN : resumen.miComisionTotalMXN)}</span>
               </div>
               ${
                 user?.isAdmin
                   ? `
                 <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                   <span class="text-sm text-apple-muted">Comisión Inmobiliaria</span>
-                  <span class="text-base font-bold text-quorum-gold">${formatMXN(resumen.comisionInmobiliariaMXN)}</span>
+                  <span class="text-base font-bold text-maco-gold">${formatMXN(resumen.comisionInmobiliariaMXN)}</span>
                 </div>`
                   : ''
               }
@@ -198,11 +198,11 @@ export function renderHomeView(root, { navigate, openPropertyForm, openQuickWhat
             .map(
               (m) => `
             <button type="button" data-home-route="${m.route}" class="apple-card apple-card-interactive p-5 text-left flex flex-col justify-between">
-              <div class="w-10 h-10 rounded-xl bg-slate-100 text-quorum-navy flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-maco-navy flex items-center justify-center">
                 <i data-lucide="${m.icon}" class="w-5 h-5"></i>
               </div>
               <div class="mt-5">
-                <h4 class="text-sm font-bold text-quorum-navy">${escapeHtml(m.title)}</h4>
+                <h4 class="text-sm font-bold text-maco-navy">${escapeHtml(m.title)}</h4>
                 <p class="text-xs text-apple-muted mt-1 leading-relaxed">${escapeHtml(m.desc)}</p>
               </div>
             </button>`

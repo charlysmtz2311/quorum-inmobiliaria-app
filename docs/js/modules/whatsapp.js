@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — FLUJO WHATSAPP Y CAPTURA RÁPIDA DE LEADS (whatsapp.js)
+ * MACO INMOBILIARIA — FLUJO WHATSAPP Y CAPTURA RÁPIDA DE LEADS (whatsapp.js)
  * ============================================================================
  */
 
@@ -33,7 +33,7 @@ export function openQuickWhatsAppLeadModal({ defaultPropertyId = '', onSaved } =
           <i data-lucide="message-circle-plus" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 id="wa-lead-title" class="text-base font-bold text-quorum-navy">Capturar Lead de WhatsApp</h1>
+          <h1 id="wa-lead-title" class="text-base font-bold text-maco-navy">Capturar Lead de WhatsApp</h1>
           <p class="text-xs text-apple-muted">Registra al instante un contacto interesado · Fuente: WhatsApp</p>
         </div>
       </div>
@@ -44,7 +44,7 @@ export function openQuickWhatsAppLeadModal({ defaultPropertyId = '', onSaved } =
       </form>
     </div>
 
-    <form id="quorum-wa-lead-form" class="p-6 space-y-4 overflow-y-auto">
+    <form id="maco-wa-lead-form" class="p-6 space-y-4 overflow-y-auto">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label for="wal-nombre" class="apple-label">Nombre del prospecto *</label>
@@ -117,7 +117,7 @@ export function openQuickWhatsAppLeadModal({ defaultPropertyId = '', onSaved } =
       <div id="wal-after-save" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
         <p class="text-sm font-semibold text-emerald-900 flex items-center gap-2">
           <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
-          ¡Lead guardado en tu CRM de Quorum!
+          ¡Lead guardado en tu CRM de MACO!
         </p>
         <div class="flex flex-wrap items-center gap-2">
           <a id="wal-open-chat-link" href="#" target="_blank" rel="noopener" class="btn-whatsapp text-xs">
@@ -141,7 +141,7 @@ export function openQuickWhatsAppLeadModal({ defaultPropertyId = '', onSaved } =
   content.querySelector('#wal-cancel')?.addEventListener('click', () => dialog.close());
   content.querySelector('#wal-close-done')?.addEventListener('click', () => dialog.close());
 
-  content.querySelector('#quorum-wa-lead-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-wa-lead-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
@@ -184,7 +184,7 @@ export function openQuickWhatsAppLeadModal({ defaultPropertyId = '', onSaved } =
             advisorName: appState.user?.UserName,
           })
         : `https://wa.me/${fullPhone}?text=${encodeURIComponent(
-            `Hola ${savedClient.Nombre}, te saluda ${appState.user?.UserName || 'tu asesor'} de Quorum Inmobiliaria. Gracias por escribirnos, ¿en qué zona o tipo de inmueble estás interesado en Morelia?`
+            `Hola ${savedClient.Nombre}, te saluda ${appState.user?.UserName || 'tu asesor'} de MACO Inmobiliaria. Gracias por escribirnos, ¿en qué zona o tipo de inmueble estás interesado en Morelia?`
           )}`;
 
       const linkEl = content.querySelector('#wal-open-chat-link');
@@ -232,7 +232,7 @@ export function openWebhookInfoModal() {
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
       <div>
-        <h1 id="wa-lead-title" class="text-base font-bold text-quorum-navy">Webhook WhatsApp / Kommo CRM</h1>
+        <h1 id="wa-lead-title" class="text-base font-bold text-maco-navy">Webhook WhatsApp / Kommo CRM</h1>
         <p class="text-xs text-apple-muted">Endpoint listo en tu Google Apps Script para captura automática</p>
       </div>
       <form method="dialog">
@@ -253,7 +253,7 @@ export function openWebhookInfoModal() {
 
       <div>
         <p class="apple-label">Cuerpo JSON de ejemplo (Kommo / Make / n8n / WhatsApp API)</p>
-        <pre class="p-3.5 rounded-2xl bg-quorum-navy text-slate-100 text-xs overflow-x-auto leading-relaxed">${escapeHtml(samplePayload)}</pre>
+        <pre class="p-3.5 rounded-2xl bg-maco-navy text-slate-100 text-xs overflow-x-auto leading-relaxed">${escapeHtml(samplePayload)}</pre>
       </div>
 
       <p class="text-xs text-apple-muted leading-relaxed">

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — MÓDULO DE CLIENTES / CRM Y BITÁCORA (modules/crm.js)
+ * MACO INMOBILIARIA — MÓDULO DE CLIENTES / CRM Y BITÁCORA (modules/crm.js)
  * ============================================================================
  */
 
@@ -73,7 +73,7 @@ export function renderClientsView(root, { onDataChanged }) {
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="apple-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-muted">${user.isAdmin ? 'Total Prospectos' : 'Mis Prospectos'}</p>
-          <p class="text-2xl font-bold text-quorum-navy mt-1">${appState.clients.length}</p>
+          <p class="text-2xl font-bold text-maco-navy mt-1">${appState.clients.length}</p>
         </div>
         <div class="apple-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Nuevos por atender</p>
@@ -81,7 +81,7 @@ export function renderClientsView(root, { onDataChanged }) {
         </div>
         <div class="apple-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-muted">En Visita / Negociación</p>
-          <p class="text-2xl font-bold text-quorum-gold mt-1">${citasCount}</p>
+          <p class="text-2xl font-bold text-maco-gold mt-1">${citasCount}</p>
         </div>
         <div class="apple-card p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-muted">Cerrados Ganados</p>
@@ -149,10 +149,10 @@ export function renderClientsView(root, { onDataChanged }) {
         </section>`
           : `
         <section class="apple-card p-12 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-quorum-navy flex items-center justify-center mx-auto mb-4">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-maco-navy flex items-center justify-center mx-auto mb-4">
             <i data-lucide="users" class="w-7 h-7"></i>
           </div>
-          <h3 class="text-base font-bold text-quorum-navy">Sin prospectos en esta vista</h3>
+          <h3 class="text-base font-bold text-maco-navy">Sin prospectos en esta vista</h3>
           <p class="text-sm text-apple-muted mt-1 max-w-md mx-auto">
             Registra al instante los contactos que escriban por WhatsApp o da de alta un nuevo cliente en tu CRM.
           </p>
@@ -217,7 +217,7 @@ function getCrmStageBadge(stage) {
     Perfilado: 'bg-violet-50 text-violet-700 border-violet-200',
     'Visita Agendada': 'bg-amber-50 text-amber-800 border-amber-200',
     'En Negociación': 'bg-orange-50 text-orange-800 border-orange-200',
-    Apartado: 'bg-quorum-goldLight text-quorum-navy border-quorum-gold',
+    Apartado: 'bg-maco-goldLight text-maco-navy border-maco-gold',
     'Cerrado Ganado': 'bg-emerald-50 text-emerald-700 border-emerald-200',
     Descartado: 'bg-slate-100 text-slate-500 border-slate-200',
   };
@@ -230,7 +230,7 @@ function renderClientCard(c, user) {
   const waUrl = phoneDigits
     ? prop
       ? buildPropertyWhatsAppUrl(prop, { clientName: c.Nombre, clientPhone: phoneDigits, advisorName: user?.UserName })
-      : `https://wa.me/${phoneDigits}?text=${encodeURIComponent(`Hola ${c.Nombre}, te saluda ${user?.UserName || 'tu asesor'} de Quorum Inmobiliaria. ¿Cómo vas con tu búsqueda de inmueble en Morelia?`)}`
+      : `https://wa.me/${phoneDigits}?text=${encodeURIComponent(`Hola ${c.Nombre}, te saluda ${user?.UserName || 'tu asesor'} de MACO Inmobiliaria. ¿Cómo vas con tu búsqueda de inmueble en Morelia?`)}`
     : '';
 
   const tempDot =
@@ -250,7 +250,7 @@ function renderClientCard(c, user) {
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full ${tempDot} shrink-0" title="Temperatura: ${escapeHtml(c.Temperatura || 'Tibio')}"></span>
-              <h3 class="text-base font-bold text-quorum-navy truncate">${escapeHtml(c.Nombre)}</h3>
+              <h3 class="text-base font-bold text-maco-navy truncate">${escapeHtml(c.Nombre)}</h3>
             </div>
             <p class="text-[11px] text-apple-muted mt-0.5">
               ${escapeHtml(c.ID_Cliente)} · Asesor: <strong class="text-slate-700">${escapeHtml(c._meta?.asesorNombre || 'Sin asignar')}</strong>
@@ -263,13 +263,13 @@ function renderClientCard(c, user) {
         <div class="p-3 rounded-2xl bg-slate-50/90 border border-slate-100 space-y-1.5 text-xs">
           <div class="flex items-center justify-between gap-2">
             <span class="text-apple-muted">Busca:</span>
-            <span class="font-semibold text-quorum-navy">${escapeHtml(c.Operacion_Busca || 'Venta')} · ${escapeHtml(c.Tipo_Busca || 'Casa')}</span>
+            <span class="font-semibold text-maco-navy">${escapeHtml(c.Operacion_Busca || 'Venta')} · ${escapeHtml(c.Tipo_Busca || 'Casa')}</span>
           </div>
           ${
             c.Presupuesto_Max_MXN
               ? `<div class="flex items-center justify-between gap-2">
                   <span class="text-apple-muted">Presupuesto:</span>
-                  <span class="font-semibold text-quorum-navy">${formatMXN(c.Presupuesto_Max_MXN)}</span>
+                  <span class="font-semibold text-maco-navy">${formatMXN(c.Presupuesto_Max_MXN)}</span>
                 </div>`
               : ''
           }
@@ -279,7 +279,7 @@ function renderClientCard(c, user) {
           </div>
           ${
             prop
-              ? `<p class="pt-1.5 border-t border-slate-200/70 text-[11px] text-quorum-navy font-medium truncate">
+              ? `<p class="pt-1.5 border-t border-slate-200/70 text-[11px] text-maco-navy font-medium truncate">
                   Interés: ${escapeHtml(prop.ID_Propiedad)} — ${escapeHtml(prop.Titulo)}
                 </p>`
               : c.Zona_Interes
@@ -291,8 +291,8 @@ function renderClientCard(c, user) {
         ${
           c.Proximo_Seguimiento
             ? `<p class="text-[11px] text-apple-muted flex items-center gap-1.5">
-                <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-quorum-gold"></i>
-                Próximo seguimiento: <strong class="text-quorum-navy">${escapeHtml(formatDateES(c.Proximo_Seguimiento))}</strong>
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-maco-gold"></i>
+                Próximo seguimiento: <strong class="text-maco-navy">${escapeHtml(formatDateES(c.Proximo_Seguimiento))}</strong>
               </p>`
             : ''
         }
@@ -316,8 +316,8 @@ function renderClientCard(c, user) {
           }
           ${
             c.Email
-              ? `<a href="mailto:${encodeURIComponent(c.Email)}?subject=${encodeURIComponent('Información Quorum Inmobiliaria')}" class="btn-secondary py-2 px-2 text-xs" title="Enviar correo">
-                  <i data-lucide="mail" class="w-3.5 h-3.5 text-quorum-navy"></i>
+              ? `<a href="mailto:${encodeURIComponent(c.Email)}?subject=${encodeURIComponent('Información MACO Inmobiliaria')}" class="btn-secondary py-2 px-2 text-xs" title="Enviar correo">
+                  <i data-lucide="mail" class="w-3.5 h-3.5 text-maco-navy"></i>
                   Correo
                 </a>`
               : `<button type="button" disabled class="btn-secondary py-2 px-2 text-xs opacity-40">Correo</button>`
@@ -326,7 +326,7 @@ function renderClientCard(c, user) {
 
         <div class="flex items-center gap-2">
           <button type="button" class="btn-secondary flex-1 py-1.5 text-xs" data-followups-client="${escapeHtml(c.ID_Cliente)}">
-            <i data-lucide="history" class="w-3.5 h-3.5 text-quorum-gold"></i>
+            <i data-lucide="history" class="w-3.5 h-3.5 text-maco-gold"></i>
             Bitácora (${followCount})
           </button>
           <button type="button" class="btn-secondary py-1.5 px-3 text-xs" data-edit-client="${escapeHtml(c.ID_Cliente)}">
@@ -370,7 +370,7 @@ export function openClientFormModal(existingClient, onSaved) {
 
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-      <h1 id="client-form-title" class="text-base font-bold text-quorum-navy">
+      <h1 id="client-form-title" class="text-base font-bold text-maco-navy">
         ${isEdit ? `Editar Cliente · ${escapeHtml(c.ID_Cliente)}` : 'Registrar Nuevo Cliente'}
       </h1>
       <form method="dialog">
@@ -380,7 +380,7 @@ export function openClientFormModal(existingClient, onSaved) {
       </form>
     </div>
 
-    <form id="quorum-client-form" class="p-6 space-y-4 overflow-y-auto">
+    <form id="maco-client-form" class="p-6 space-y-4 overflow-y-auto">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label for="cf-nombre" class="apple-label">Nombre completo *</label>
@@ -502,7 +502,7 @@ export function openClientFormModal(existingClient, onSaved) {
 
   content.querySelector('#cf-cancel')?.addEventListener('click', () => dialog.close());
 
-  content.querySelector('#quorum-client-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-client-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const btn = content.querySelector('#cf-submit');
@@ -563,7 +563,7 @@ function openFollowUpsModal(client, onSaved) {
   content.innerHTML = `
     <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
       <div>
-        <h1 id="followups-title" class="text-base font-bold text-quorum-navy">Bitácora · ${escapeHtml(client.Nombre)}</h1>
+        <h1 id="followups-title" class="text-base font-bold text-maco-navy">Bitácora · ${escapeHtml(client.Nombre)}</h1>
         <p class="text-xs text-apple-muted">${items.length} actividades registradas</p>
       </div>
       <form method="dialog">
@@ -575,8 +575,8 @@ function openFollowUpsModal(client, onSaved) {
 
     <div class="p-6 overflow-y-auto space-y-5">
       <!-- Nuevo apunte rápido -->
-      <form id="quorum-followup-form" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
-        <p class="text-xs font-bold uppercase tracking-wider text-quorum-navy">Registrar Nueva Actividad</p>
+      <form id="maco-followup-form" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-maco-navy">Registrar Nueva Actividad</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="fu-tipo" class="apple-label">Actividad</label>
@@ -616,13 +616,13 @@ function openFollowUpsModal(client, onSaved) {
               <div class="p-3.5 rounded-2xl border border-slate-100 bg-white flex items-start justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-quorum-navy/10 text-quorum-navy">${escapeHtml(f.Tipo_Actividad)}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-maco-navy/10 text-maco-navy">${escapeHtml(f.Tipo_Actividad)}</span>
                     <span class="text-[11px] text-apple-muted">${escapeHtml(f.Fecha_Hora || '')}</span>
                   </div>
                   <p class="text-sm text-slate-700">${escapeHtml(f.Resultado || '—')}</p>
                   ${
                     f.Fecha_Proxima_Accion
-                      ? `<p class="text-[11px] text-quorum-gold font-medium">Próxima cita: ${escapeHtml(formatDateES(f.Fecha_Proxima_Accion))}</p>`
+                      ? `<p class="text-[11px] text-maco-gold font-medium">Próxima cita: ${escapeHtml(formatDateES(f.Fecha_Proxima_Accion))}</p>`
                       : ''
                   }
                 </div>
@@ -635,7 +635,7 @@ function openFollowUpsModal(client, onSaved) {
     </div>
   `;
 
-  content.querySelector('#quorum-followup-form')?.addEventListener('submit', async (e) => {
+  content.querySelector('#maco-followup-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const btn = content.querySelector('#fu-submit');

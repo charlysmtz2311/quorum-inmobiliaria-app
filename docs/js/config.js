@@ -1,23 +1,25 @@
 /**
  * ============================================================================
- * QUORUM INMOBILIARIA — CONFIGURACIÓN DEL FRONTEND (config.js)
+ * MACO INMOBILIARIA — CONFIGURACIÓN DEL FRONTEND (config.js)
  * ============================================================================
  */
 
 export const APP_CONFIG = {
-  APP_NAME: 'Quorum Inmobiliaria',
+  APP_NAME: 'MACO Inmobiliaria',
   CITY_LABEL: 'Morelia, Michoacán',
-  OFFICIAL_WHATSAPP: '524432467109',
-  OFFICIAL_WHATSAPP_DISPLAY: '443 246 7109',
+  OFFICIAL_WHATSAPP: '524431043278',
+  OFFICIAL_WHATSAPP_DISPLAY: '443 104 3278',
+  OFFICIAL_WHATSAPP_URL: 'https://wa.me/524431043278',
+  OFFICIAL_SOCIAL_HANDLE: '@macoinmobiliaria',
 
   // URL de producción de tu Google Apps Script Web App (ya conectada)
   API_URL:
-    localStorage.getItem('quorum_api_url') ||
+    localStorage.getItem('maco_api_url') ||
     'https://script.google.com/macros/s/AKfycbykPiuwaBaVHPPfnuWc6McTyf1YsdlKOdiZz0a4-FeZH92PuLaadBJad1Zap1_OjpuUFg/exec',
 
-  // Client ID oficial de OAuth 2.0 (Quorum Web GitHub)
+  // Client ID oficial de OAuth 2.0 (MACO Web GitHub)
   GOOGLE_CLIENT_ID:
-    localStorage.getItem('quorum_google_client_id') ||
+    localStorage.getItem('maco_google_client_id') ||
     '212690342914-fjskbl3p1543unmr11auomne0r2ti8r8.apps.googleusercontent.com',
 
   // Coordenadas centrales de Morelia, Michoacán para Leaflet.js
@@ -42,18 +44,18 @@ export const APP_CONFIG = {
 };
 
 export function getGoogleClientId() {
-  return (localStorage.getItem('quorum_google_client_id') || APP_CONFIG.GOOGLE_CLIENT_ID || '').trim();
+  return (localStorage.getItem('maco_google_client_id') || APP_CONFIG.GOOGLE_CLIENT_ID || '').trim();
 }
 
 export function saveGoogleClientId(clientId) {
   const clean = String(clientId || '').trim();
   if (clean) {
-    localStorage.setItem('quorum_google_client_id', clean);
+    localStorage.setItem('maco_google_client_id', clean);
   } else {
-    localStorage.removeItem('quorum_google_client_id');
+    localStorage.removeItem('maco_google_client_id');
   }
 }
 
 export function getApiUrl() {
-  return (localStorage.getItem('quorum_api_url') || APP_CONFIG.API_URL).trim();
+  return (localStorage.getItem('maco_api_url') || APP_CONFIG.API_URL).trim();
 }
